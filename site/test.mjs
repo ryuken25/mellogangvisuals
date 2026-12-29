@@ -53,7 +53,7 @@ test('variabel css terdefinisi dan font sendiri', () => {
 test('pengalihan alamat lama tidak menimpa halaman hidup', () => {
   const v = JSON.parse(readFileSync(join(F, 'vercel.json'), 'utf8'));
   const s = new Set();
-  for (const r of v.redirects) { const a = r.source.replace('/:x*', ''); assert.ok(!s.has(a), 'dobel ' + a); s.add(a); assert.ok(!ada(a), 'menimpa ' + a); assert.ok(ada(r.destination), r.destination); }
+  for (const r of v.redirects) { const a = r.source.replace('/(.*)', ''); assert.ok(!s.has(a), 'dobel ' + a); s.add(a); assert.ok(!ada(a), 'menimpa ' + a); assert.ok(ada(r.destination), r.destination); }
 });
 test('slug film unik dan punya sumber video', () => {
   assert.equal(new Set(FILM.map((f) => f.slug)).size, FILM.length);

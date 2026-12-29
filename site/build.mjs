@@ -122,7 +122,7 @@ ${LAYANAN.map(([nm, kt, d]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><
 <form id="form-booking" action="https://wa.me/${SITUS.wa}" method="get" target="_blank" data-wa="${SITUS.wa}">
 <input type="hidden" name="text" value="${esc(t('wa.sapa'))}">
 <fieldset class="jenis"><legend>${t('book.jenis')}</legend><div>${PILIHAN.map((p, x) => `<label><input type="radio" name="jenis" value="${p[i]}"${x === 1 ? ' checked' : ''}><span>${p[i]}</span></label>`).join('')}</div></fieldset>
-<fieldset class="tanggal"><legend>${t('book.tanggal')}</legend><div class="kalender" data-sebelum="${t('book.sebelum')}" data-sesudah="${t('book.sesudah')}"></div><label class="belum"><input type="checkbox" name="belum"><span>${t('book.belum')}</span></label></fieldset>
+<fieldset><legend>${t('book.tanggal')}</legend><div class="kalender" data-sebelum="${t('book.sebelum')}" data-sesudah="${t('book.sesudah')}"></div><label class="belum"><input type="checkbox" name="belum"><span>${t('book.belum')}</span></label></fieldset>
 <label class="isian"><span>${t('book.lokasi')}</span><input name="lokasi" autocomplete="off" maxlength="120" placeholder="${t('book.lokasiP')}"></label>
 <label class="isian"><span>${t('book.nama')}</span><input name="nama" autocomplete="name" maxlength="80"></label>
 <label class="isian lebar"><span>${t('book.catatan')}</span><textarea name="catatan" rows="3" maxlength="600"></textarea></label>
@@ -171,7 +171,7 @@ ${id.hal.map(([p]) => ['', '/en'].map((a) => `<url><loc>${SITUS.asal}${a}${p}</l
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITUS.asal}/sitemap.xml\n`);
 
 const alih = [];
-const tambah = (s, d) => { for (const a of ['', '/en']) alih.push({ source: `${a}${s}/:x*`, destination: a + d, permanent: true }); };
+const tambah = (s, d) => { for (const a of ['', '/en']) alih.push({ source: `${a}${s}/(.*)`, destination: a + d, permanent: true }); };
 tambah('/packages', '/#layanan'); tambah('/workflow', '/#cara'); tambah('/about', '/#cara'); tambah('/contact', '/#booking'); tambah('/book', '/#booking');
 for (const f of FILM) for (const s of f.lama ?? []) tambah(`/portfolio/${s}`, `/portfolio/${f.slug}/`);
 for (const [s, k] of Object.entries(PINDAH)) tambah(`/portfolio/${s}`, `/portfolio/${k}/`);
