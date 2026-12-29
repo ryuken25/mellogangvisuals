@@ -61,11 +61,20 @@ node site/build.mjs
 node --test site/test.mjs   # menjalankan build juga
 ```
 
-- Video tidak pernah disimpan di repo. Film diputar lewat embed Instagram atau
-  YouTube, dimuat setelah tombol ditekan. `luar: true` berarti Instagram menolak
-  diputar di luar aplikasinya, jadi tombolnya membuka Instagram.
+- Video penuh selalu lewat embed Instagram atau YouTube, dimuat setelah tombol
+  ditekan. Yang disimpan di repo cuma cuplikan 10 detik tanpa suara
+  (`assets/film/<dir>/klip.mp4`, di bawah 1 MB) dan montase hero
+  (`assets/film/sorotan/`, 6 potongan x 3 detik, urutannya sama dengan `HERO`).
+  Film tanpa `klip.mp4` memakai YouTube tanpa suara, atau poster diam.
+  `luar: true` berarti Instagram menolak diputar di luar aplikasinya.
+- Animasi punya arti kamera: logo digambar, lensa membuka, playhead membuka kartu,
+  kamera berjalan di garis waktu, kotak fokus di kalender. Jangan tambah efek
+  reveal yang sama di semua bagian. Tanpa JS atau reduced motion semua tetap terlihat.
+- Di HP (tegak, sampai 700px) teaser beranda jadi satu bingkai sticky (`.panggung`).
+  Adegan jalan menurut waktu, tidak mengikuti jarak scroll.
+- Tautan tidak digarisbawahi, penandanya bentuk lensa dari logo.
 - Gambar tiap film ada di `assets/film/<dir>/`: `1..n.webp`, `1-sm.webp`,
-  `strip.webp` (sprite vertikal untuk geser kursor), `og.jpg` (1200x630).
+  `strip.webp` (sprite vertikal untuk geser kursor), `hp.webp` (sprite untuk HP), `og.jpg` (1200x630).
 - Hero adalah logonya sendiri: badan kamera (`.kamera`) dan lensa (`.lensa`).
   Warna hanya mint, arang, putih, dan kertas mint. Sudut siku, garis tebal.
 - Font Anek Latin (variabel, wdth + wght), self-hosted.

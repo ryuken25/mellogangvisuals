@@ -19,6 +19,10 @@ const IKON = {
 };
 const ikonWa = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${IKON.wa}"/></svg>`;
 
+// kata ulang jangan terpotong di tanda hubungnya
+const utuh = (s) => esc(s).replace(/ogoh-ogoh/gi, '<span class="utuh">$&</span>');
+const klip = (d) => (existsSync(join(OUT, 'assets/film', d, 'klip.mp4')) ? ` data-klip="/assets/film/${d}/klip.mp4"` : '');
+
 function situs(L) {
   const i = L === 'id' ? 0 : 1, awal = i ? '/en' : '';
   const t = (k) => { if (!T[k]) throw new Error('teks tidak ada ' + k); return T[k][i]; };
@@ -28,9 +32,9 @@ function situs(L) {
 
   const kartu = (dir, hp = '') => {
     const f = dari(dir), [w, h] = f.r, r = w / h;
-    return `<a class="kartu${r < 1 ? ' tegak' : ''}" href="${url(f)}" style="--r:${r.toFixed(4)}"${f.n > 1 ? ` data-n="${f.n}" data-strip="/assets/film/${dir}/strip.webp"` : ''}>
+    return `<a class="kartu${r < 1 ? ' tegak' : ''}" href="${url(f)}" style="--r:${r.toFixed(4)};--rf:${r < 1 ? r.toFixed(4) : r > 2 ? 1.44 : 1}"${f.n > 1 ? ` data-n="${f.n}" data-strip="/assets/film/${dir}/strip.webp" data-hp="/assets/film/${dir}/hp.webp"` : ''}${klip(dir)}>
 <span class="gambar" style="view-transition-name:film-${dir}"><picture><source media="(max-width:700px)" srcset="/assets/film/${dir}/1-sm.webp"><img src="/assets/film/${dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture></span>
-<span class="nama">${esc(judul(f))}</span><span class="info">${JENIS[f.jenis][i]}, ${f.th}</span></a>`;
+<span class="nama">${utuh(judul(f))}</span><span class="info">${JENIS[f.jenis][i]}, ${f.th}</span></a>`;
   };
   const baris = (rows) => rows.map((b) => `<div class="baris${b.length === 1 ? ' satu' : ''}">${b.map((d) => kartu(d)).join('')}</div>`).join('\n');
 
@@ -67,7 +71,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <a class="logo" href="${awal}/" aria-label="Mellogang Visuals"><svg viewBox="0 0 894 234" aria-hidden="true"><g fill="currentColor">${LOCKUP}</g></svg></a>
 <nav class="menu" id="menu" aria-label="${t('nav.menu')}"><a href="${awal}/portfolio/">${t('nav.karya')}</a><a href="${awal}/#layanan">${t('nav.layanan')}</a><a href="${awal}/#cara">${t('nav.cara')}</a><a href="${awal}/#booking">${t('nav.booking')}</a></nav>
 <a class="bahasa" href="${noindex ? (i ? '/' : '/en/') : lain}" hreflang="${i ? 'id' : 'en'}" lang="${i ? 'id' : 'en'}">${i ? 'Indonesia' : 'English'}</a>
-<button class="buka-menu" type="button" aria-expanded="false" aria-controls="menu">${t('nav.menu')}</button>
+<button class="buka-menu" type="button" aria-expanded="false" aria-controls="menu" data-buka="${t('nav.menu')}" data-tutup="${t('nav.tutup')}">${t('nav.menu')}</button>
 </header>
 <main id="isi">
 ${isi}
@@ -87,10 +91,10 @@ ${isi}
   const HERO = [['ngebejiang', 1], ['putra-rasma', 4], ['giri-nata', 1], ['yamaha', 7], ['ryan-muspita', 4], ['miss-universe', 4]];
   const beranda = `<section class="hero">
 <div class="kamera">
-<svg class="badan" viewBox="8 8 196.5 213.500" aria-hidden="true"><path class="rana" d="M28.500 8H75V21.500H28.500Z"/><path d="M8 26H204.500V108H184V46.500H29.500V200.500H115L127 221.500H8ZM115 126H139L161 161 183 126H204.500V221.500H184V168L161 200.500Z"/></svg>
+<svg class="badan" viewBox="8 8 196.5 213.500" aria-hidden="true"><path class="rana" d="M28.500 8H75V21.500H28.500Z"/><defs><mask id="tarik" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="230"><path class="goresan" pathLength="1" d="M194 112V36H18.500V211H132"/></mask><mask id="tarik-m" maskUnits="userSpaceOnUse" x="100" y="110" width="120" height="120"><path class="goresan m" pathLength="1" d="M108 108L161 186 208 112M194 120V226"/></mask></defs><path mask="url(#tarik)" d="M8 26H204.500V108H184V46.500H29.500V200.500H115L127 221.500H8Z"/><path mask="url(#tarik-m)" d="M115 126H139L161 161 183 126H204.500V221.500H184V168L161 200.500Z"/></svg>
 <h1>${t('hero.judul')}</h1>
 </div>
-<div class="lensa">${HERO.map(([d, n], x) => `<img src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
+<div class="lensa" data-video="/assets/film/sorotan/besar.mp4" data-video-hp="/assets/film/sorotan/hp.mp4">${HERO.map(([d, n], x) => `<img src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
 <p class="sedang"><a href="${url(dari(HERO[0][0]))}">${esc(judul(dari(HERO[0][0])))}</a><button type="button" class="jeda" aria-pressed="false" aria-label="${t('hero.jeda')}" data-lanjut="${t('hero.lanjut')}" data-jeda="${t('hero.jeda')}"><i></i></button></p>
 <div class="hero-kaki"><p>${t('hero.teks')}</p><p class="hero-aksi"><a class="tombol" href="#booking">${t('nav.booking')}</a><a class="taut" href="#karya">${t('hero.karya')}</a></p></div>
 </section>
@@ -113,7 +117,7 @@ ${LAYANAN.map(([nm, kt, d]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><
 
 <section class="cara" id="cara">
 <div class="cara-atas"><h2>${t('cara.judul')}</h2><div><p>${t('cara.awal')}</p><p>${t('cara.tim')}</p></div></div>
-<ol class="garis">${[['a', 0], ['b', 14.3], ['c', 57.1], ['d', 100]].map(([k, x]) => `<li${k === "a" ? "" : ` class="t-${k}"`} style="--x:${x}"><strong>${t('cara.' + k)}</strong><span>${t('cara.' + k + 'T')}</span></li>`).join('')}</ol>
+<ol class="garis">${[['a', 0], ['b', 14.3], ['c', 57.1], ['d', 100]].map(([k, x]) => `<li${"ab".includes(k) ? "" : ` class="t-${k}"`} style="--x:${x}"><strong>${t('cara.' + k)}</strong><span>${t('cara.' + k + 'T')}</span></li>`).join('')}</ol>
 </section>
 
 <section class="booking" id="booking">
@@ -147,8 +151,8 @@ ${Object.entries(BARIS_KARYA).map(([k, b]) => `<div class="kelompok" id="${k}"><
       ? `<a class="putar" href="${igUrl}" target="_blank" rel="noopener"><i></i>${t('film.ig')}</a>`
       : `<a class="putar" href="${f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : igUrl}" target="_blank" rel="noopener" data-embed="${esc(sumber)}" data-jenis="${f.yt ? 'yt' : 'ig'}"><i></i>${t('film.putar')}</a>`;
     hal.push([`/portfolio/${f.slug}/`, layout({ jalur: `/portfolio/${f.slug}/`, judul: `${judul(f)}, Mellogang Visuals`, ket: ket(f), gambar: `/assets/film/${f.dir}/og.jpg`, kelas: 'gelap', isi: `<article class="film${r < 1.2 ? ' berdiri' : ''}">
-<h1>${esc(judul(f))}</h1>
-<div class="layar${r < 1 ? ' tegak' : ''}" style="--r:${r.toFixed(4)};view-transition-name:film-${f.dir}"><img src="/assets/film/${f.dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" fetchpriority="high">${main}</div>
+<h1>${utuh(judul(f))}</h1>
+<div class="layar${r < 1 ? ' tegak' : ''}" style="--r:${r.toFixed(4)};view-transition-name:film-${f.dir}"${klip(f.dir)}${f.yt ? ` data-yt="${f.yt}"` : ''}><img src="/assets/film/${f.dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" fetchpriority="high">${main}</div>
 <div class="film-ket"><p>${esc(ket(f))}</p><p class="film-info">${JENIS[f.jenis][i]}, ${f.th}${f.ig && !f.luar ? `<br><a href="${igUrl}" target="_blank" rel="noopener">${t('film.igLihat')}</a>` : ''}</p></div>
 ${f.n > 1 ? `<h2>${t('film.adegan')}</h2><div class="adegan${r < 1 ? ' tegak' : ''}">${Array.from({ length: f.n - 1 }, (_, n) => `<img src="/assets/film/${f.dir}/${n + 2}.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
 <div class="film-kaki"><a class="ajak" href="${awal}/#booking"><span>${t('film.ajak')}</span><b class="tombol mint">${t('nav.booking')}</b></a><a class="lanjut" href="${url(nx)}"><span>${t('film.lanjut')}</span><b>${esc(judul(nx))}</b><img src="/assets/film/${nx.dir}/1-sm.webp" alt="" loading="lazy"></a></div>

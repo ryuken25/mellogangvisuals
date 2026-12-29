@@ -23,7 +23,7 @@ test('halaman Indonesia dan Inggris berpasangan', () => {
   for (const f of n.filter((x) => !x.startsWith('/en/'))) assert.ok(n.includes('/en' + f), f);
 });
 test('semua link dan aset internal ada', () => {
-  for (const { f, h } of halaman) for (const [, u] of h.matchAll(/(?:href|src|data-strip|data-url)="(\/[^"]*)"/g)) assert.ok(ada(u), `${f} ke ${u}`);
+  for (const { f, h } of halaman) for (const [, u] of h.matchAll(/(?:href|src|data-klip|data-video|data-video-hp|data-strip|data-hp|data-url)="(\/[^"]*)"/g)) assert.ok(ada(u), `${f} ke ${u}`);
   for (const [, u] of css.matchAll(/url\((\/[^)]+)\)/g)) assert.ok(ada(u), u);
 });
 test('anchor menuju id yang ada', () => {
@@ -47,7 +47,7 @@ test('kelas di markup punya aturan', () => {
 });
 test('variabel css terdefinisi dan font sendiri', () => {
   const inline = halaman.map((x) => x.h).join('');
-  for (const [, v] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(css.includes(v + ':') || inline.includes(v + ':'), v);
+  for (const [, v] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(css.includes(v + ':') || inline.includes(v + ':') || js.includes(v + ':') || js.includes(`'${v}'`), v);
   assert.ok(!/@import|fonts\.g/.test(css + inline));
 });
 test('pengalihan alamat lama tidak menimpa halaman hidup', () => {
