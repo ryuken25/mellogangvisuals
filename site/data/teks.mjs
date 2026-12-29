@@ -36,7 +36,7 @@ export const T = {
   'book.pesan': ['Pesan yang akan terkirim', 'The message you will send'],
   'book.kirim': ['Kirim lewat WhatsApp', 'Send on WhatsApp'],
   'book.sebelum': ['Bulan sebelumnya', 'Previous month'], 'book.sesudah': ['Bulan berikutnya', 'Next month'],
-  'film.putar': ['Putar video penuh', 'Play the full film'], 'film.ig': ['Tonton di Instagram', 'Watch on Instagram'], 'film.igLihat': ['Lihat di Instagram', 'See it on Instagram'],
+  'film.putar': ['Putar video penuh', 'Play the full film'], 'film.putarIg': ['Video penuh dari Instagram', 'Full film from Instagram'], 'film.ig': ['Tonton di Instagram', 'Watch on Instagram'], 'film.igLihat': ['Lihat di Instagram', 'See it on Instagram'],
   'film.adegan': ['Beberapa adegan', 'Some of the scenes'],
   'film.lanjut': ['Berikutnya', 'Next'],
   'film.ajak': ['Mau direkam seperti ini?', 'Want yours filmed like this?'],
@@ -53,6 +53,6 @@ export const LAYANAN = [
   [['Pernikahan', 'Weddings'], ['Dari memadik sampai resepsi, bisa film, vlog, atau teaser tegak untuk Instagram.', 'From the memadik to the reception, as a film, a vlog or a vertical teaser for Instagram.'], 'putra-rasma'],
   [['Prewedding', 'Prewedding'], ['Di studio, di pantai, atau menyeberang pulau. Kami pernah sampai Labuan Bajo.', 'In a studio, on a beach or on another island. We have been as far as Labuan Bajo.'], 'wika-dewi'],
   [['Tempat dan usaha', 'Places and businesses'], ['Taman, vila, glamping, dan kantor, termasuk gambar dari udara.', 'Gardens, villas, glamping sites and offices, aerial shots included.'], 'puncak'],
-  [['Acara dan festival', 'Events and festivals'], ['Konferensi, kontes, sampai parade ogoh-ogoh dari siang ke malam.', 'Conferences, pageants, and ogoh-ogoh parades that run from afternoon into the night.'], 'miss-universe'],
+  [['Acara dan festival', 'Events and festivals'], ['Konferensi, kontes, sampai parade ogoh-ogoh dari siang ke malam.', 'Conferences, pageants, and ogoh-ogoh parades that run from afternoon into the night.'], 'giri-nata', 3],
 ];
 export const PILIHAN = [['Upacara adat', 'A ceremony'], ['Pernikahan', 'A wedding'], ['Prewedding', 'A prewedding'], ['Tempat atau usaha', 'A place or business'], ['Acara', 'An event'], ['Lainnya', 'Something else']];

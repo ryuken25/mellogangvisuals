@@ -30,13 +30,15 @@ function situs(L) {
   const url = (f) => `${awal}/portfolio/${f.slug}/`;
   const wa = (s) => `https://wa.me/${SITUS.wa}?text=${encodeURIComponent(s)}`;
 
-  const kartu = (dir, hp = '') => {
+  const kartu = (dir, sendiri) => {
     const f = dari(dir), [w, h] = f.r, r = w / h;
-    return `<a class="kartu${r < 1 ? ' tegak' : ''}" href="${url(f)}" style="--r:${r.toFixed(4)};--rf:${r < 1 ? r.toFixed(4) : r > 2 ? 1.44 : 1}"${f.n > 1 ? ` data-n="${f.n}" data-strip="/assets/film/${dir}/strip.webp" data-hp="/assets/film/${dir}/hp.webp"` : ''}${klip(dir)}>
+    return `<a class="kartu${r < 1 ? ' tegak' : ''}${sendiri ? ' sendiri' : ''}" href="${url(f)}" style="--r:${r.toFixed(4)};--rf:${r < 1 ? r.toFixed(4) : r > 2 ? 1.44 : 1}"${f.n > 1 ? ` data-n="${f.n}" data-strip="/assets/film/${dir}/strip.webp" data-hp="/assets/film/${dir}/hp.webp"` : ''}${klip(dir)}>
 <span class="gambar" style="view-transition-name:film-${dir}"><picture><source media="(max-width:700px)" srcset="/assets/film/${dir}/1-sm.webp"><img src="/assets/film/${dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture></span>
 <span class="nama">${utuh(judul(f))}</span><span class="info">${JENIS[f.jenis][i]}, ${f.th}</span></a>`;
   };
-  const baris = (rows) => rows.map((b) => `<div class="baris${b.length === 1 ? ' satu' : ''}">${b.map((d) => kartu(d)).join('')}</div>`).join('\n');
+  // di HP film tegak berjajar dua, yang ganjil sendirian ditemani judulnya di samping
+  const ganjil = (rows) => { const g = rows.flat().filter((d) => dari(d).r[0] < dari(d).r[1]); return g.length % 2 ? g.at(-1) : ''; };
+  const baris = (rows) => rows.map((b) => `<div class="baris${b.length === 1 ? ' satu' : ''}">${b.map((d) => kartu(d, d === ganjil(rows))).join('')}</div>`).join('\n');
 
   const layout = ({ jalur, judul: jd, ket: kt, isi, gambar = '/assets/brand/mellogang-share.jpg', kelas = '', noindex }) => {
     const lain = i ? jalur : '/en' + jalur;
@@ -69,7 +71,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <a class="lewati" href="#isi">${t('lewati')}</a>
 <header class="atas">
 <a class="logo" href="${awal}/" aria-label="Mellogang Visuals"><svg viewBox="0 0 894 234" aria-hidden="true"><g fill="currentColor">${LOCKUP}</g></svg></a>
-<nav class="menu" id="menu" aria-label="${t('nav.menu')}"><a href="${awal}/portfolio/">${t('nav.karya')}</a><a href="${awal}/#layanan">${t('nav.layanan')}</a><a href="${awal}/#cara">${t('nav.cara')}</a><a href="${awal}/#booking">${t('nav.booking')}</a></nav>
+<nav class="menu" id="menu" aria-label="${t('nav.menu')}"><a href="${awal}/portfolio/">${t('nav.karya')}</a><a href="${awal}/#layanan">${t('nav.layanan')}</a><a href="${awal}/#cara">${t('nav.cara')}</a><a href="${awal}/#booking">${t('nav.booking')}</a><p class="menu-kaki"><a href="${SITUS.ig}" rel="noopener" target="_blank">Instagram</a><a href="${SITUS.yt}" rel="noopener" target="_blank">YouTube</a><a href="${wa(t('wa.sapa'))}" rel="noopener" target="_blank">${SITUS.waTampil}</a></p></nav>
 <a class="bahasa" href="${noindex ? (i ? '/' : '/en/') : lain}" hreflang="${i ? 'id' : 'en'}" lang="${i ? 'id' : 'en'}">${i ? 'Indonesia' : 'English'}</a>
 <button class="buka-menu" type="button" aria-expanded="false" aria-controls="menu" data-buka="${t('nav.menu')}" data-tutup="${t('nav.tutup')}">${t('nav.menu')}</button>
 </header>
@@ -100,7 +102,7 @@ ${isi}
 </section>
 
 <section class="karya" id="karya">
-<div class="kepala"><h2>${t('karya.judul')}</h2><p class="petunjuk-kursor">${t('karya.teks')}</p><p class="petunjuk-hp">${t('karya.teksHp')}</p></div>
+<div class="kepala"><h2>${t('karya.judul')}</h2><p class="petunjuk-kursor">${t('karya.teks')}</p><p class="petunjuk-hp">${t('karya.teksHp')} <a href="${awal}/portfolio/">${t('karya.semua')}</a></p></div>
 <div class="mosaik">
 ${baris(BARIS_BERANDA)}
 </div>
@@ -110,7 +112,7 @@ ${baris(BARIS_BERANDA)}
 <section class="layanan" id="layanan">
 <h2>${t('layanan.judul')}</h2>
 <ul>
-${LAYANAN.map(([nm, kt, d]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><p>${kt[i]} <span class="tonton">${t('layanan.tonton')} ${esc(judul(dari(d)))}</span></p><img src="/assets/film/${d}/1-sm.webp" alt="" loading="lazy" decoding="async"></a></li>`).join('\n')}
+${LAYANAN.map(([nm, kt, d, g]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><p>${utuh(kt[i])} <span class="tonton">${t('layanan.tonton')} ${utuh(judul(dari(d)))}</span></p><img src="/assets/film/${d}/${g ?? '1-sm'}.webp" alt="" loading="lazy" decoding="async"></a></li>`).join('\n')}
 </ul>
 <p class="lain">${t('layanan.lain')}</p>
 </section>
@@ -126,7 +128,7 @@ ${LAYANAN.map(([nm, kt, d]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><
 <form id="form-booking" action="https://wa.me/${SITUS.wa}" method="get" target="_blank" data-wa="${SITUS.wa}">
 <input type="hidden" name="text" value="${esc(t('wa.sapa'))}">
 <fieldset class="jenis"><legend>${t('book.jenis')}</legend><div>${PILIHAN.map((p, x) => `<label><input type="radio" name="jenis" value="${p[i]}"${x === 1 ? ' checked' : ''}><span>${p[i]}</span></label>`).join('')}</div></fieldset>
-<fieldset><legend>${t('book.tanggal')}</legend><div class="kalender" data-sebelum="${t('book.sebelum')}" data-sesudah="${t('book.sesudah')}"></div><label class="belum"><input type="checkbox" name="belum"><span>${t('book.belum')}</span></label></fieldset>
+<fieldset class="tanggal"><legend>${t('book.tanggal')}</legend><label class="belum"><input type="checkbox" name="belum"><span>${t('book.belum')}</span></label><div class="lipat"><div class="kalender" data-sebelum="${t('book.sebelum')}" data-sesudah="${t('book.sesudah')}"></div></div></fieldset>
 <label class="isian"><span>${t('book.lokasi')}</span><input name="lokasi" autocomplete="off" maxlength="120" placeholder="${t('book.lokasiP')}"></label>
 <label class="isian"><span>${t('book.nama')}</span><input name="nama" autocomplete="name" maxlength="80"></label>
 <label class="isian lebar"><span>${t('book.catatan')}</span><textarea name="catatan" rows="3" maxlength="600"></textarea></label>
@@ -149,7 +151,7 @@ ${Object.entries(BARIS_KARYA).map(([k, b]) => `<div class="kelompok" id="${k}"><
     const igUrl = `https://www.instagram.com/reel/${f.ig}/`;
     const main = f.luar
       ? `<a class="putar" href="${igUrl}" target="_blank" rel="noopener"><i></i>${t('film.ig')}</a>`
-      : `<a class="putar" href="${f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : igUrl}" target="_blank" rel="noopener" data-embed="${esc(sumber)}" data-jenis="${f.yt ? 'yt' : 'ig'}"><i></i>${t('film.putar')}</a>`;
+      : `<a class="putar" href="${f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : igUrl}" target="_blank" rel="noopener" data-embed="${esc(sumber)}" data-jenis="${f.yt ? 'yt' : 'ig'}"><i></i>${t(f.yt ? 'film.putar' : 'film.putarIg')}</a>`;
     hal.push([`/portfolio/${f.slug}/`, layout({ jalur: `/portfolio/${f.slug}/`, judul: `${judul(f)}, Mellogang Visuals`, ket: ket(f), gambar: `/assets/film/${f.dir}/og.jpg`, kelas: 'gelap', isi: `<article class="film${r < 1.2 ? ' berdiri' : ''}">
 <h1>${utuh(judul(f))}</h1>
 <div class="layar${r < 1 ? ' tegak' : ''}" style="--r:${r.toFixed(4)};view-transition-name:film-${f.dir}"${klip(f.dir)}${f.yt ? ` data-yt="${f.yt}"` : ''}><img src="/assets/film/${f.dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" fetchpriority="high">${main}</div>

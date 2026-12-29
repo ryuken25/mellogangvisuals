@@ -143,7 +143,7 @@
     if (lebar && !lebar.closest('.panggung') && kotak(lebar).top > innerHeight * 0.6) ikut(lebar, '--p', () => jepit((innerHeight - kotak(lebar.parentElement).top) / (innerHeight * 0.72)));
     $$('.layanan li').forEach((li) => {
       const g = $('img', li);
-      ikut(g, '--m', () => { const r = kotak(li); if (matchMedia('(hover:none)').matches) li.classList.toggle('tengah', Math.abs(r.top + r.height / 2 - innerHeight * 0.45) < r.height / 2); return jepit((innerHeight * 0.98 - r.top) / (innerHeight * 0.34)); });
+      ikut(g, '--m', () => { const r = kotak(li); if (matchMedia('(hover:none)').matches) li.classList.toggle('tengah', r.top + r.height / 2 < innerHeight * 0.7); return jepit((innerHeight * 0.98 - r.top) / (innerHeight * 0.34)); });
     });
     const garis = $('.garis');
     if (garis) {
@@ -272,10 +272,11 @@
       else s = `Halo Mellogang Visuals${nama ? `, saya ${nama}` : ''}. ${tgl ? `${tgl} masih kosong` : 'Saya mau tanya foto dan video'}${lain ? '' : ` untuk ${jenis}`}${lokasi ? ` di ${lokasi}` : ''}${tgl ? '?' : '. Tanggalnya belum pasti.'}`;
       return catatan ? s + '\n\n' + catatan : s;
     };
-    const segar = () => { const s = pesan(); out.textContent = s; form.elements.text.value = s; };
-    kal.addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; pilih = new Date(bln.getFullYear(), bln.getMonth(), +b.dataset.h); form.elements.belum.checked = false; $$('[data-h]', kal).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); arah(b, true); segar(); });
-    form.elements.belum.onchange = (e) => { if (e.target.checked) { pilih = null; gambar(); } segar(); };
-    form.addEventListener('input', segar);
+    const wa = $('a.wa'); let disentuh = false;
+    const segar = () => { const s = pesan(); out.textContent = s; form.elements.text.value = s; if (disentuh) wa.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(s)}`; };
+    kal.addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; pilih = new Date(bln.getFullYear(), bln.getMonth(), +b.dataset.h); form.elements.belum.checked = false; disentuh = true; $$('[data-h]', kal).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); arah(b, true); segar(); });
+    form.elements.belum.onchange = (e) => { disentuh = true; if (e.target.checked) { pilih = null; gambar(); } segar(); };
+    form.addEventListener('input', () => { disentuh = true; segar(); });
     form.onsubmit = (e) => { e.preventDefault(); open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(pesan())}`, '_blank', 'noopener'); };
     const pra = $('.pratinjau'), kiri = $('.book-kiri'), kecil = matchMedia('(max-width:1000px)');
     const taruh = () => { if (kecil.matches) form.insertBefore(pra, $('.besar', form)); else kiri.append(pra); };
