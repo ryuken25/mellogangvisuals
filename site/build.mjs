@@ -90,13 +90,14 @@ ${isi}
 `;
   };
 
-  const HERO = [['ngebejiang', 1], ['putra-rasma', 4], ['giri-nata', 1], ['yamaha', 7], ['ryan-muspita', 4], ['miss-universe', 4]];
+  // angka ketiga: bagian gambar yang harus terlihat (persen dari atas) saat lensanya pendek dan lebar
+  const HERO = [['ngebejiang', 1, 70], ['putra-rasma', 4, 55], ['giri-nata', 1, 62], ['yamaha', 7, 33], ['ryan-muspita', 4, 45], ['miss-universe', 4, 42]];
   const beranda = `<section class="hero">
 <div class="kamera">
 <svg class="badan" viewBox="8 8 196.5 213.500" aria-hidden="true"><path class="rana" d="M28.500 8H75V21.500H28.500Z"/><defs><mask id="tarik" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="230"><path class="goresan" pathLength="1" d="M194 112V36H18.500V211H132"/></mask><mask id="tarik-m" maskUnits="userSpaceOnUse" x="100" y="110" width="120" height="120"><path class="goresan m" pathLength="1" d="M108 108L161 186 208 112M194 120V226"/></mask></defs><path mask="url(#tarik)" d="M8 26H204.500V108H184V46.500H29.500V200.500H115L127 221.500H8Z"/><path mask="url(#tarik-m)" d="M115 126H139L161 161 183 126H204.500V221.500H184V168L161 200.500Z"/></svg>
 <h1>${t('hero.judul')}</h1>
 </div>
-<div class="lensa" data-video="/assets/film/sorotan/besar.mp4" data-video-hp="/assets/film/sorotan/hp.mp4">${HERO.map(([d, n], x) => `<img src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
+<div class="lensa" data-video="/assets/film/sorotan/besar.mp4" data-video-hp="/assets/film/sorotan/hp.mp4">${HERO.map(([d, n, y], x) => `<img style="object-position:50% ${y}%" src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
 <p class="sedang"><a href="${url(dari(HERO[0][0]))}">${esc(judul(dari(HERO[0][0])))}</a><button type="button" class="jeda" aria-pressed="false" aria-label="${t('hero.jeda')}" data-lanjut="${t('hero.lanjut')}" data-jeda="${t('hero.jeda')}"><i></i></button></p>
 <div class="hero-kaki"><p>${t('hero.teks')}</p><p class="hero-aksi"><a class="tombol" href="#booking">${t('nav.booking')}</a><a class="taut" href="#karya">${t('hero.karya')}</a></p></div>
 </section>

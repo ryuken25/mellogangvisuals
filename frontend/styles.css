@@ -44,7 +44,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0}
 .tik{z-index:1}
 
 /* ---- hero: logonya jadi kamera sungguhan ---- */
-.hero{display:grid;grid-template-columns:min(39vw,66svh,600px) 1fr;column-gap:min(3.7vw,6.3svh,57px);padding:clamp(4px,1vw,14px) 0 clamp(40px,5vw,72px) var(--tepi)}
+.hero{display:grid;grid-template-columns:min(36vw,55svh,510px) 1fr;column-gap:min(3.4vw,5svh,46px);padding:clamp(4px,1vw,14px) 0 clamp(40px,5vw,72px) var(--tepi)}
 .kamera{position:relative;container-type:inline-size;align-self:center}
 .badan{width:100%;fill:var(--arang);overflow:visible}
 .kamera h1{position:absolute;left:15.4%;top:23%;width:74%;font-size:11.6cqw;line-height:.94}

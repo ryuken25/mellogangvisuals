@@ -36,6 +36,11 @@
     const mulaiVideo = () => {
       vid = cuplikan(lensa, matchMedia('(max-width:700px)').matches ? lensa.dataset.videoHp : lensa.dataset.video);
       vid.addEventListener('timeupdate', () => { const n = Math.min(im.length - 1, Math.floor(vid.currentTime / 3)); if (vid.classList.contains('siap') && n !== k) catat(n); });
+      // titik potong tiap adegan beda, diganti tepat di frame pertamanya
+      const potong = (t) => { vid.style.objectPosition = im[Math.min(im.length - 1, Math.floor(t / 3 + 0.001))].style.objectPosition; };
+      potong(0);
+      if (vid.requestVideoFrameCallback) { const tiap = (_, m) => { potong(m.mediaTime); vid.requestVideoFrameCallback(tiap); }; vid.requestVideoFrameCallback(tiap); }
+      else vid.addEventListener('timeupdate', () => potong(vid.currentTime));
       if (henti) vid.pause();
     };
     if (!tenang && !hemat) { if (document.readyState === 'complete') mulaiVideo(); else addEventListener('load', mulaiVideo); }
