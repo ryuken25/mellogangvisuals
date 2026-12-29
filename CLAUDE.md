@@ -38,70 +38,49 @@ cd video && npm install
 cd video && npx remotion render ShowcaseReel out/mellogangvisuals-reel.mp4
 ```
 
-## Situs publik statis (`frontend/`) — DIHASILKAN, jangan disunting tangan
+## Situs publik statis (`frontend/`)
 
-Repo ini berisi **dua hal yang tidak berbagi kode apa pun**: aplikasi order
-CodeIgniter di `app/`, dan situs publik statis di `frontend/` yang di-deploy ke
-Vercel (project `mellogang`, `rootDirectory=frontend`, domain kanonik
-`https://mellogang.wyna.dev`).
+Repo ini berisi dua hal yang tidak berbagi kode: aplikasi order CodeIgniter di
+`app/`, dan situs publik statis di `frontend/` yang di-deploy ke Vercel (project
+`mellogang`, `rootDirectory=frontend`, https://mellogang.wyna.dev).
 
-**Seluruh isi `frontend/**/*.html`, `sitemap.xml`, `robots.txt`, dan
-`vercel.json` adalah output generator.** Menyuntingnya langsung akan tertimpa.
-Sunting sumbernya, lalu jalankan build:
-
-```bash
-node site/build.mjs            # render ke frontend/
-node site/build.mjs --check    # validasi saja, tidak menulis file
-node --test site/test.mjs      # 23 tes (paritas i18n, link, SEO, copy, token, font)
-node tools/scrape-youtube.mjs  # tarik ulang daftar video dari kanal YouTube
-```
-
-Sumber kebenaran:
+`frontend/**/*.html`, `sitemap.xml`, `robots.txt`, dan `vercel.json` dibuat oleh
+generator. Jangan disunting langsung. Sumbernya:
 
 | File | Isi |
 |---|---|
-| `site/data/strings.json` | semua string yang terlihat user, per key, `{id, en}` |
-| `site/data/projects.json` | data proyek portofolio, termasuk `oldSlug` untuk redirect |
-| `site/data/team.json` | anggota tim untuk section About |
-| `site/data/site.json` | route, domain, kontak, filter, redirect legacy |
-| `site/data/youtube.json` | hasil mentah scrape kanal, ditulis `tools/scrape-youtube.mjs` |
-| `site/templates/*.html` | markup, tanpa teks yang terlihat user |
+| `site/data/teks.mjs` | semua teks `[id, en]`, kontak, layanan, pilihan form |
+| `site/data/film.mjs` | film, susunan baris, arsip YouTube, alamat lama |
+| `site/data/logo-*.txt` | path SVG logo (gambar ulang logo Instagram) |
+| `site/build.mjs` | markup halaman, redirect, header |
 
-**Sistem visual.** `frontend/tokens.css` adalah sumber tunggal warna, tipe, ritme,
-dan breakpoint — breakpoint hidup sebagai custom property (`--cols-hero`,
-`--show-desktop-nav`) sehingga `styles.css` nyaris tidak punya `@media` sendiri.
-Jangan menulis warna atau ukuran langsung di `styles.css`; ambil dari token, dan
-kalau tokennya belum ada, tambahkan di `tokens.css`. Ada tes yang menggagalkan
-build kalau ada `var(--…)` tanpa definisi.
+`frontend/styles.css`, `frontend/script.js`, `frontend/assets/` disunting tangan.
 
-**Font di-self-host** di `frontend/assets/fonts/` (8 woff2, latin + latin-ext).
-Blok `@font-face` ada di antara penanda `@font-face-start` / `@font-face-end` di
-`styles.css`. Archivo adalah font variabel dua sumbu: panggil lebar display lewat
-`font-stretch: 125%`, bukan `font-variation-settings`. **Jangan pernah menambah
-`@import` atau menunjuk Google Fonts** — ada tes yang menolaknya.
+```bash
+node site/build.mjs
+node --test site/test.mjs   # menjalankan build juga
+```
 
-Aturan yang ditegakkan build dan test (build exit 1 kalau dilanggar):
-
-- Setiap key wajib punya ID **dan** EN yang terisi. Tidak ada key yatim di kedua arah.
-- Tidak ada teks yang terlihat user ditulis langsung di template.
-- Semua link internal dan aset harus menunjuk file yang benar-benar ada.
-- Setiap class yang dipakai markup harus punya aturan di `frontend/styles.css`.
-- Setiap slug lama wajib punya redirect 308 di `vercel.json`.
-
-Yang **tidak** dihasilkan generator dan boleh disunting tangan:
-`frontend/styles.css`, `frontend/script.js`, `frontend/assets/`.
-
-**Bahasa punya URL, bukan toggle JS.** Indonesia default di root, Inggris di
-`/en/`. Pengalih bahasa adalah tautan ke URL padanan, dengan `hreflang`
-resiprokal dan `x-default` ke versi Indonesia. Jangan menambahkan swap DOM
-berbasis `localStorage` untuk bahasa — itu justru yang dibongkar. `localStorage`
-hanya dipakai untuk tema.
-
-Sistem i18n situs statis ini **terpisah total** dari `App\Support\I18n` milik
-aplikasi CI4 (cookie `mllang`, httponly, default EN). Keduanya tidak berbagi
-kamus dan tidak bisa saling membaca.
-
-Latar belakang lengkap: `FINDINGS.md` (audit), `DECISIONS.md` §16–§23.
+- Video penuh selalu lewat embed Instagram atau YouTube, dimuat setelah tombol
+  ditekan. Yang disimpan di repo cuma cuplikan 10 detik tanpa suara
+  (`assets/film/<dir>/klip.mp4`, di bawah 1 MB) dan montase hero
+  (`assets/film/sorotan/`, 6 potongan x 3 detik, urutannya sama dengan `HERO`).
+  Film tanpa `klip.mp4` memakai YouTube tanpa suara, atau poster diam.
+  `luar: true` berarti Instagram menolak diputar di luar aplikasinya.
+- Animasi punya arti kamera: logo digambar, lensa membuka, playhead membuka kartu,
+  kamera berjalan di garis waktu, kotak fokus di kalender. Jangan tambah efek
+  reveal yang sama di semua bagian. Tanpa JS atau reduced motion semua tetap terlihat.
+- Di HP (tegak, sampai 700px) teaser beranda jadi satu bingkai sticky (`.panggung`).
+  Adegan jalan menurut waktu, tidak mengikuti jarak scroll.
+- Tautan tidak digarisbawahi, penandanya bentuk lensa dari logo.
+- Gambar tiap film ada di `assets/film/<dir>/`: `1..n.webp`, `1-sm.webp`,
+  `strip.webp` (sprite vertikal untuk geser kursor), `hp.webp` (sprite untuk HP), `og.jpg` (1200x630).
+- Hero adalah logonya sendiri: badan kamera (`.kamera`) dan lensa (`.lensa`).
+  Warna hanya mint, arang, putih, dan kertas mint. Sudut siku, garis tebal.
+- Font Anek Latin (variabel, wdth + wght), self-hosted.
+- Tombol WhatsApp `.wa` wajib ada di kanan bawah semua halaman.
+- Copy tanpa tanda pisah panjang dan tanpa gaya "X: Y".
+- Bahasa punya URL sendiri (`/` dan `/en/`), terpisah dari `App\Support\I18n`.
 
 ## Architecture
 
