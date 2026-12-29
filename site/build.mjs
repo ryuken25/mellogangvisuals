@@ -1,573 +1,187 @@
 #!/usr/bin/env node
-// Generator situs statis MellogangVisuals.
-//
-//   node site/build.mjs          -> render ke frontend/
-//   node site/build.mjs --check  -> validasi saja, tidak menulis file
-//
-// Sumber kebenaran:
-//   site/data/strings.json   semua string yang terlihat user, per key, ID + EN
-//   site/data/projects.json  data proyek portofolio
-//   site/data/team.json      anggota tim untuk section About
-//   site/data/site.json      konfigurasi route, domain, kontak
-//   site/templates/*.html    struktur markup (tanpa teks yang terlihat user)
-//
-// Output ditulis ke frontend/ dan DI-COMMIT. Jangan sunting halaman di frontend/
-// dengan tangan — jalankan generator ini. Yang TIDAK dihasilkan dan boleh
-// disunting manual: styles.css, tokens.css, script.js, assets/.
-
+// Situs publik Mellogang Visuals. `node site/build.mjs` menulis HTML, sitemap, robots, dan vercel.json ke frontend/.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FILM, JENIS, BARIS_BERANDA, BARIS_KARYA, ARSIP, PINDAH } from './data/film.mjs';
+import { SITUS, T, LAYANAN, PILIHAN } from './data/teks.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = join(ROOT, 'site');
-const OUT = join(ROOT, 'frontend');
-const CHECK_ONLY = process.argv.includes('--check');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'frontend');
+const LOCKUP = readFileSync(join(ROOT, 'site/data/logo-lockup.txt'), 'utf8').trim();
+const MARK = readFileSync(join(ROOT, 'site/data/logo-mark.txt'), 'utf8').trim();
+const v = (f) => `/${f}?v=${createHash('sha1').update(readFileSync(join(OUT, f))).digest('hex').slice(0, 8)}`;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const dari = (dir) => { const f = FILM.find((x) => x.dir === dir); if (!f) throw new Error('film tidak ada ' + dir); return f; };
 
-const json = (p) => JSON.parse(readFileSync(join(SITE, 'data', p), 'utf8'));
-const tpl = (n) => readFileSync(join(SITE, 'templates', `${n}.html`), 'utf8');
-
-const STRINGS = json('strings.json');
-const PROJECTS = json('projects.json');
-const TEAM = json('team.json');
-const CONFIG = json('site.json');
-
-const LOCALES = ['id', 'en'];
-const errors = [];
-const warnings = [];
-
-// ---------------------------------------------------------------- validasi
-
-// Paritas: setiap key wajib punya ID dan EN yang terisi. Ini yang bikin
-// "key cuma ada di satu bahasa" tidak mungkin lolos ke output.
-for (const [key, val] of Object.entries(STRINGS)) {
-  if (typeof val !== 'object' || val === null) {
-    errors.push(`strings.json: "${key}" bukan objek {id, en}`);
-    continue;
-  }
-  for (const loc of LOCALES) {
-    if (!(loc in val)) errors.push(`strings.json: "${key}" tidak punya "${loc}"`);
-    else if (typeof val[loc] !== 'string' || val[loc].trim() === '')
-      errors.push(`strings.json: "${key}.${loc}" kosong`);
-  }
-  const extra = Object.keys(val).filter((k) => !LOCALES.includes(k));
-  if (extra.length) errors.push(`strings.json: "${key}" punya bahasa tak dikenal: ${extra.join(', ')}`);
-}
-
-for (const p of PROJECTS) {
-  for (const field of ['title', 'category', 'format', 'description', 'alt']) {
-    for (const loc of LOCALES) {
-      const v = p[field]?.[loc];
-      if (typeof v !== 'string' || v.trim() === '')
-        errors.push(`projects.json: "${p.slug}".${field}.${loc} kosong`);
-    }
-  }
-  for (const field of ['slug', 'cover', 'ratio', 'tag', 'location', 'source']) {
-    if (!p[field]) errors.push(`projects.json: "${p.slug}" tidak punya ${field}`);
-  }
-}
-
-for (const m of TEAM) {
-  for (const field of ['alt', 'candidAlt', 'role']) {
-    for (const loc of LOCALES) {
-      if (typeof m[field]?.[loc] !== 'string' || m[field][loc].trim() === '')
-        errors.push(`team.json: "${m.key}".${field}.${loc} kosong`);
-    }
-  }
-  for (const field of ['key', 'name', 'photo', 'candid']) {
-    if (!m[field]) errors.push(`team.json: "${m.key}" tidak punya ${field}`);
-  }
-}
-
-// --------------------------------------------------------------- rendering
-
-const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ESC[c]);
-
-// {{key}} di-escape, {{{key}}} mentah (untuk nilai yang memang berisi markup).
-function render(source, ctx, where) {
-  return source
-    .replace(/\{\{\{\s*([\w.:-]+)\s*\}\}\}/g, (_, k) => lookup(k, ctx, where))
-    .replace(/\{\{\s*([\w.:-]+)\s*\}\}/g, (_, k) => esc(lookup(k, ctx, where)));
-}
-
-function lookup(key, ctx, where) {
-  if (key in ctx) return ctx[key];
-  errors.push(`${where}: key tidak dikenal "${key}"`);
-  return '';
-}
-
-function stringsFor(locale) {
-  const out = {};
-  for (const [key, val] of Object.entries(STRINGS)) out[key] = val[locale];
-  return out;
-}
-
-// ------------------------------------------------------------------ routes
-
-// Strategi B: Indonesia di root, Inggris di /en/. Diputuskan di DECISIONS.md §18.
-const prefixOf = (locale) => (locale === CONFIG.defaultLocale ? '' : `${locale}/`);
-const urlOf = (locale, path) => `/${prefixOf(locale)}${path}`;
-const absOf = (locale, path) => `${CONFIG.origin}${urlOf(locale, path)}`;
-
-const PAGES = [
-  { name: 'home', path: '', template: 'home' },
-  { name: 'portfolio', path: 'portfolio/', template: 'portfolio' },
-  { name: 'about', path: 'about/', template: 'about' },
-  { name: 'book', path: 'book/', template: 'book' },
-  ...PROJECTS.map((p) => ({
-    name: `project:${p.slug}`,
-    path: `portfolio/${p.slug}/`,
-    template: 'project',
-    project: p,
-  })),
-];
-
-// --------------------------------------------------------------- fragments
-
-// Rasio slate -> class aspect-ratio. Satu-satunya tempat pemetaan ini hidup.
-const RATIO_CLASS = {
-  '16:9': 'media--wide',
-  '16:10': 'media--hero',
-  '4:5': 'media--tall',
-  '1:1': 'media--square',
-  '9:16': 'media--portrait',
-  '2.39:1': 'media--cinema',
+const IKON = {
+  wa: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z',
 };
-const ratioClass = (r) => RATIO_CLASS[r] || 'media--wide';
+const ikonWa = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${IKON.wa}"/></svg>`;
 
-const NAV_ITEMS = [
-  ['', 'nav.home'],
-  ['portfolio/', 'nav.portfolio'],
-  ['about/', 'nav.about'],
-  ['book/', 'nav.book'],
-];
+function situs(L) {
+  const i = L === 'id' ? 0 : 1, awal = i ? '/en' : '';
+  const t = (k) => { if (!T[k]) throw new Error('teks tidak ada ' + k); return T[k][i]; };
+  const judul = (f) => (i ? f.en : f.judul), alt = (f) => (i ? f.altEn : f.alt), ket = (f) => (i ? f.ketEn : f.ket);
+  const url = (f) => `${awal}/portfolio/${f.slug}/`;
+  const wa = (s) => `https://wa.me/${SITUS.wa}?text=${encodeURIComponent(s)}`;
 
-function navLinks(locale, activePath, s, only) {
-  return NAV_ITEMS.filter(([path]) => (only ? only.includes(path) : true))
-    .map(([path, key]) => {
-      const active = path === activePath || (path === 'portfolio/' && activePath.startsWith('portfolio/'));
-      const cur = active ? ' aria-current="page"' : '';
-      return `<a href="${urlOf(locale, path)}"${cur}>${esc(s[key])}</a>`;
-    })
-    .join('');
-}
-
-function langSwitch(locale, path, s) {
-  return LOCALES.map((loc, i) => {
-    const sep = i > 0 ? '<span class="lang-sep" aria-hidden="true">/</span>' : '';
-    const label = loc.toUpperCase();
-    const title = s[`lang.switch.${loc}`];
-    if (loc === locale) {
-      return `${sep}<span class="lang-btn" aria-current="true" title="${esc(title)}">${label}</span>`;
-    }
-    return `${sep}<a class="lang-btn" href="${urlOf(loc, path)}" hreflang="${loc}" title="${esc(title)}">${label}</a>`;
-  }).join('');
-}
-
-function headAlternates(path) {
-  const rows = LOCALES.map((loc) => `<link rel="alternate" hreflang="${loc}" href="${absOf(loc, path)}">`);
-  rows.push(`<link rel="alternate" hreflang="x-default" href="${absOf(CONFIG.defaultLocale, path)}">`);
-  return rows.join('');
-}
-
-const TICKS = '<div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
-
-// Desain memakai tiga varian kartu, bukan satu. Beranda memakai tinggi tetap
-// supaya tiap baris rata apa pun rasio fotonya (440px lalu 300px), dan metanya
-// cuma kategori. Halaman portofolio memakai aspect-ratio asli tiap proyek dan
-// menambahkan rasio di kanan meta. Rasio 9:16 sengaja ditampilkan dan dipotong
-// sebagai 4:5 — potret penuh merusak tinggi baris.
-const RATIO_MEDIA = {
-  '16:9': 'media--wide',
-  '16:10': 'media--hero',
-  '4:5': 'media--tall',
-  '9:16': 'media--tall',
-  '1:1': 'media--square',
-  '2.39:1': 'media--cinema',
-};
-const shownRatio = (r) => (r === '9:16' ? '4:5' : r);
-
-function projectCard(locale, p, s, variant) {
-  const onSunken = variant === 'a' || variant === 'b';
-  const pos = p.pos ? ` style="object-position:${esc(p.pos)}"` : '';
-  // Beranda memakai tinggi tetap dari CSS, jadi class rasio hanya dipakai index.
-  const mediaClass = variant === 'index' ? ` ${RATIO_MEDIA[p.ratio] || 'media--wide'}` : '';
-  const meta =
-    variant === 'index'
-      ? `<span>${esc(p.category[locale])}</span><span class="work-card__ratio">${esc(shownRatio(p.ratio))}</span>`
-      : esc(p.category[locale]);
-
-  return (
-    `<a class="work-card work-card--${variant} frame${onSunken ? ' frame--sunken' : ''}" ` +
-    `data-tags="${esc(p.tag)} all" href="${urlOf(locale, `portfolio/${p.slug}/`)}">` +
-    `<div class="frame__media${mediaClass}">` +
-    `<img src="${esc(p.cover)}" alt="${esc(p.alt[locale])}" loading="lazy" width="1280" height="720"${pos}>` +
-    TICKS +
-    `</div>` +
-    `<div class="work-card__body">` +
-    `<div class="work-card__title">${esc(p.title[locale])}</div>` +
-    `<div class="work-card__meta">${meta}</div>` +
-    `</div></a>`
-  );
-}
-
-function galleryButtons(p, locale, s) {
-  return (p.gallery || [])
-    .map((src, i) => {
-      const n = i + 1;
-      const label = s['project.zoom.item'].replace('{n}', String(n));
-      return (
-        `<button class="gallery__item" type="button" data-zoom="${n}" ` +
-        `data-zoom-caption="${esc(p.title[locale])} — ${n}" aria-label="${esc(label)}">` +
-        `<div class="gallery__media"><img src="${esc(src)}" alt="${esc(p.alt[locale])} — ${n}" loading="lazy" width="640" height="640"></div>` +
-        `</button>`
-      );
-    })
-    .join('');
-}
-
-function filmBlock(p, locale, s) {
-  if (!p.video) return '';
-  const embed = `https://www.youtube-nocookie.com/embed/${p.video}`;
-  return (
-    `<div class="frame"><div class="film" data-embed="${esc(embed)}" data-embed-title="${esc(p.title[locale])}">` +
-    `<button class="film__poster" type="button" aria-label="${esc(s['project.film.play'])}">` +
-    `<img src="${esc(p.cover)}" alt="" aria-hidden="true" width="1280" height="720">` +
-    `<span class="film__play"><span class="film__glyph" aria-hidden="true">▶</span><span>${esc(s['project.film.label'])}</span></span>` +
-    `</button></div>` +
-    `<div class="frame__slate"><span>${esc(s['project.film.slate'])}</span><span class="frame__ratio">16:9</span></div></div>`
-  );
-}
-
-function deliverItems(locale, s) {
-  return [1, 2, 3]
-    .map(
-      (n) =>
-        `<div class="deliver__item"><div class="deliver__title">${esc(s[`about.deliver.${n}.title`])}</div>` +
-        `<p>${esc(s[`about.deliver.${n}.copy`])}</p></div>`
-    )
-    .join('');
-}
-
-// Foto tim ada di project Claude Design, tapi DesignSync get_file memotong di
-// 256KiB sehingga PNG-nya tidak pernah utuh. Nama dan jabatan tetap ditampilkan
-// — itu konten yang berdiri sendiri — dan potretnya menyusul begitu keempat file
-// diletakkan di frontend/assets/team/. Efek lensa hanya aktif kalau fotonya ada.
-const TEAM_READY = TEAM.every((m) => existsSync(join(OUT, m.photo)) && existsSync(join(OUT, m.candid)));
-if (!TEAM_READY) {
-  warnings.push(
-    'foto tim belum ada di frontend/assets/team/ — nama dan jabatan tetap tayang, potretnya belum. ' +
-      'Letakkan darmadi.png, darmadi-candid.png, atar.png, atar-candid.png lalu build ulang.'
-  );
-}
-
-function teamCards(locale, s) {
-  if (!TEAM_READY) {
-    // Tanpa potret, kartu jadi blok nama saja. Tidak ada tombol, karena tidak
-    // ada yang bisa dibalik.
-    return TEAM.map(
-      (m) =>
-        `<div class="person person--nophoto">` +
-        `<div class="person__name">${esc(m.name)} <span class="person__role">· ${esc(m.role[locale])}</span></div>` +
-        `</div>`
-    ).join('');
-  }
-  return TEAM.map((m) => {
-    const flip = s['about.team.flip'].replace('{name}', m.name);
-    return (
-      `<div class="person">` +
-      `<button class="person__photo" type="button" aria-pressed="false" aria-label="${esc(flip)}">` +
-      `<img src="${esc(m.photo)}" alt="${esc(m.alt[locale])}" loading="lazy" style="object-position:${esc(m.pos || 'center')}">` +
-      `<img class="lens" src="${esc(m.candid)}" alt="" aria-hidden="true" loading="lazy" style="object-position:${esc(m.candidPos || 'center')}">` +
-      `</button>` +
-      `<div class="person__name">${esc(m.name)} <span class="person__role">· ${esc(m.role[locale])}</span></div>` +
-      `</div>`
-    );
-  }).join('');
-}
-
-function quickDates(s) {
-  return CONFIG.quickDates
-    .map((d) => `<button class="quick-date" type="button" data-days="${d.days}">${esc(s[d.key])}</button>`)
-    .join('');
-}
-
-function filterChips(s) {
-  return CONFIG.filters
-    .map(
-      (tag, i) =>
-        `<button class="filter" type="button" data-filter="${tag}" aria-pressed="${i === 0}">${esc(s[`portfolio.filter.${tag}`])}</button>`
-    )
-    .join('');
-}
-
-// ------------------------------------------------------------------- build
-
-const layout = tpl('layout');
-const written = [];
-
-function buildPage(locale, page) {
-  const s = stringsFor(locale);
-  const path = page.path;
-  const p = page.project;
-  const ctx = { ...s };
-
-  if (p) {
-    ctx['page.title'] = `${p.title[locale]} — ${CONFIG.brand}`;
-    ctx['page.description'] = p.description[locale];
-    ctx['page.ogImage'] = CONFIG.origin + p.cover;
-  } else {
-    ctx['page.title'] = s[`meta.${page.name}.title`];
-    ctx['page.description'] = s[`meta.${page.name}.description`];
-    ctx['page.ogImage'] = CONFIG.origin + CONFIG.ogImage;
-  }
-  ctx['page.canonical'] = absOf(locale, path);
-  ctx['page.lang'] = locale;
-  ctx['page.alternates'] = headAlternates(path);
-  ctx['page.navMain'] = navLinks(locale, path, s, ['portfolio/', 'about/']);
-  ctx['page.navAll'] = navLinks(locale, path, s);
-  ctx['page.langSwitch'] = langSwitch(locale, path, s);
-  ctx['page.bookUrl'] = urlOf(locale, 'book/');
-  ctx['page.homeUrl'] = urlOf(locale, '');
-  ctx['page.portfolioUrl'] = urlOf(locale, 'portfolio/');
-  ctx['page.aboutUrl'] = urlOf(locale, 'about/');
-  ctx['page.headerCta'] =
-    page.name === 'book'
-      ? ''
-      : `<a class="btn btn--solid btn--small header-cta" href="${urlOf(locale, 'book/')}">${esc(s['nav.book'])}</a>`;
-  ctx['og.locale'] = CONFIG.ogLocale[locale];
-  ctx['site.brand'] = CONFIG.brand;
-  ctx['site.whatsapp'] = CONFIG.whatsapp;
-  ctx['site.email'] = CONFIG.email;
-  ctx['site.instagram'] = CONFIG.instagram;
-  ctx['site.youtube'] = CONFIG.youtube;
-  ctx['site.year'] = String(CONFIG.year);
-
-  if (page.template === 'home') {
-    const featured = PROJECTS.filter((x) => x.featured);
-    ctx['home.cardsA'] = featured.slice(0, 2).map((x) => projectCard(locale, x, s, 'a')).join('');
-    ctx['home.cardsB'] = featured.slice(2, 5).map((x) => projectCard(locale, x, s, 'b')).join('');
-  }
-
-  if (page.template === 'portfolio') {
-    ctx['portfolio.cards'] = PROJECTS.map((x) => projectCard(locale, x, s, 'index')).join('');
-    ctx['portfolio.filters'] = filterChips(s);
-    ctx['portfolio.countInitial'] = s['portfolio.count'].replace('{n}', String(PROJECTS.length));
-  }
-
-  if (page.template === 'project') {
-    ctx['project.slug'] = p.slug;
-    ctx['project.title'] = p.title[locale];
-    ctx['project.category'] = p.category[locale];
-    ctx['project.format'] = p.format[locale];
-    ctx['project.location'] = p.location;
-    ctx['project.cover'] = p.cover;
-    ctx['project.alt'] = p.alt[locale];
-    ctx['project.ratio'] = p.ratio;
-    ctx['project.description'] = p.description[locale];
-    ctx['project.sourceUrl'] = p.source;
-    ctx['project.sourceLabel'] = s[p.sourceKind === 'instagram' ? 'project.source.instagram' : 'project.source.youtube'];
-    ctx['project.slate'] = `${p.title[locale]} · ${p.location}`;
-    ctx['project.film'] = filmBlock(p, locale, s);
-    ctx['project.gallery'] = galleryButtons(p, locale, s);
-
-    const i = PROJECTS.indexOf(p);
-    const prev = PROJECTS[i - 1];
-    const next = PROJECTS[i + 1];
-    ctx['project.prev'] = prev
-      ? `<a class="detail-nav-prev" href="${urlOf(locale, `portfolio/${prev.slug}/`)}" rel="prev">` +
-        `<small>${esc(s['project.nav.prev'])}</small><span>${esc(prev.title[locale])}</span></a>`
-      : '';
-    ctx['project.next'] = next
-      ? `<a class="detail-nav-next" href="${urlOf(locale, `portfolio/${next.slug}/`)}" rel="next">` +
-        `<small>${esc(s['project.nav.next'])}</small><span>${esc(next.title[locale])}</span></a>`
-      : '';
-  }
-
-  if (page.template === 'about') {
-    ctx['about.deliverItems'] = deliverItems(locale, s);
-    ctx['about.teamCards'] = teamCards(locale, s);
-    ctx['about.team.copy'] = TEAM_READY ? s['about.team.copy'] : s['about.team.copy.nophoto'];
-  }
-
-  if (page.template === 'book') {
-    ctx['book.options'] = CONFIG.projectTypes
-      .map((key) => `<option value="${esc(s[key])}">${esc(s[key])}</option>`)
-      .join('');
-    ctx['book.quickDates'] = quickDates(s);
-    ctx['book.waTemplate'] = s['book.wa.template'];
-    ctx['book.waNotes'] = s['book.wa.notes'];
-    ctx['book.waPlaceholderName'] = s['book.wa.placeholder.name'];
-    ctx['book.waPlaceholderDate'] = s['book.wa.placeholder.date'];
-    ctx['book.waPlaceholderLocation'] = s['book.wa.placeholder.location'];
-    ctx['book.dateLocale'] = locale === 'id' ? 'id-ID' : 'en-GB';
-  }
-
-  const body = render(tpl(page.template), ctx, `templates/${page.template}.html (${locale})`);
-  ctx['page.body'] = body;
-  const html = render(layout, ctx, `templates/layout.html (${locale}/${page.name})`);
-
-  written.push({ file: join(OUT, prefixOf(locale), path, 'index.html'), html, url: urlOf(locale, path) });
-}
-
-for (const locale of LOCALES) for (const page of PAGES) buildPage(locale, page);
-
-// 404: satu file di root output, memilih bahasa dari pathname.
-{
-  const blocks = LOCALES.map((locale) => {
-    const s = stringsFor(locale);
-    const inner = render(
-      tpl('404-block'),
-      { ...s, 'page.homeUrl': urlOf(locale, ''), 'page.portfolioUrl': urlOf(locale, 'portfolio/') },
-      `templates/404-block.html (${locale})`
-    );
-    return `<div class="nf-block" data-nf-lang="${locale}"${locale === CONFIG.defaultLocale ? '' : ' hidden'}>${inner}</div>`;
-  }).join('');
-  const s = stringsFor(CONFIG.defaultLocale);
-  const html = render(
-    tpl('404'),
-    { ...s, 'site.brand': CONFIG.brand, 'site.year': String(CONFIG.year), 'page.lang': CONFIG.defaultLocale, 'nf.blocks': blocks },
-    'templates/404.html'
-  );
-  written.push({ file: join(OUT, '404.html'), html, url: '/404.html', noindex: true });
-}
-
-// sitemap.xml
-{
-  const urls = written
-    .filter((w) => !w.noindex)
-    .map((w) => {
-      const path = w.url.replace(/^\/(en\/)?/, '');
-      const alts = LOCALES.map((loc) => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${absOf(loc, path)}"/>`).join('\n');
-      return (
-        `  <url>\n    <loc>${CONFIG.origin}${w.url}</loc>\n${alts}\n` +
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${absOf(CONFIG.defaultLocale, path)}"/>\n  </url>`
-      );
-    })
-    .join('\n');
-  written.push({
-    file: join(OUT, 'sitemap.xml'),
-    html:
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" ` +
-      `xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
-    url: '/sitemap.xml',
-    raw: true,
-  });
-}
-
-// vercel.json — dihasilkan supaya redirect slug tidak mungkin melenceng dari data.
-// Pola sumbernya `/(.*)`, bukan `/:path*`. Dengan trailingSlash:true Vercel
-// menormalkan lebih dulu (/packages -> 308 -> /packages/), dan `:path*` dengan nol
-// segmen cocoknya `/packages` TANPA slash, sehingga bentuk berslash jatuh ke 404.
-// `(.*)` boleh cocok string kosong, jadi ia menangkap kedua bentuk.
-{
-  const redirects = [];
-  for (const [from, to] of Object.entries(CONFIG.legacyRedirects)) {
-    redirects.push({ source: `${from}/(.*)`, destination: to, permanent: true });
-  }
-  for (const p of PROJECTS) {
-    if (!p.oldSlug) continue;
-    for (const loc of LOCALES) {
-      redirects.push({
-        source: `${urlOf(loc, `portfolio/${p.oldSlug}`)}/(.*)`,
-        destination: urlOf(loc, `portfolio/${p.slug}/`),
-        permanent: true,
-      });
-    }
-  }
-  const config = {
-    cleanUrls: true,
-    trailingSlash: true,
-    redirects,
-    headers: [
-      {
-        source: '/(.*)',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-        ],
-      },
-      { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-    ],
+  const kartu = (dir, hp = '') => {
+    const f = dari(dir), [w, h] = f.r, r = w / h;
+    return `<a class="kartu${r < 1 ? ' tegak' : ''}" href="${url(f)}" style="--r:${r.toFixed(4)}"${f.n > 1 ? ` data-n="${f.n}" data-strip="/assets/film/${dir}/strip.webp"` : ''}>
+<span class="gambar" style="view-transition-name:film-${dir}"><picture><source media="(max-width:700px)" srcset="/assets/film/${dir}/1-sm.webp"><img src="/assets/film/${dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture></span>
+<span class="nama">${esc(judul(f))}</span><span class="info">${JENIS[f.jenis][i]}, ${f.th}</span></a>`;
   };
-  written.push({
-    file: join(OUT, 'vercel.json'),
-    html: JSON.stringify(config, null, 2) + String.fromCharCode(10),
-    url: '/vercel.json',
-    raw: true,
+  const baris = (rows) => rows.map((b) => `<div class="baris${b.length === 1 ? ' satu' : ''}">${b.map((d) => kartu(d)).join('')}</div>`).join('\n');
+
+  const layout = ({ jalur, judul: jd, ket: kt, isi, gambar = '/assets/brand/mellogang-share.jpg', kelas = '', noindex }) => {
+    const lain = i ? jalur : '/en' + jalur;
+    return `<!doctype html>
+<html lang="${L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(jd)}</title>
+<meta name="description" content="${esc(kt)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITUS.asal}${awal}${jalur}">
+<link rel="alternate" hreflang="id" href="${SITUS.asal}${jalur}">
+<link rel="alternate" hreflang="en" href="${SITUS.asal}/en${jalur}">
+<link rel="alternate" hreflang="x-default" href="${SITUS.asal}${jalur}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mellogang Visuals">
+<meta property="og:url" content="${SITUS.asal}${awal}${jalur}">
+<meta property="og:title" content="${esc(jd)}">
+<meta property="og:description" content="${esc(kt)}">
+<meta property="og:image" content="${SITUS.asal}${gambar}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="${kelas.includes('gelap') ? '#29292f' : '#00f5b8'}">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${v('styles.css')}">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Mellogang Visuals', url: SITUS.asal + '/', image: SITUS.asal + '/assets/brand/mellogang-share.jpg', logo: SITUS.asal + '/assets/brand/mellogang-lockup.svg', email: SITUS.email, telephone: '+' + SITUS.wa, address: { '@type': 'PostalAddress', addressLocality: 'Denpasar', addressRegion: 'Bali', addressCountry: 'ID' }, areaServed: 'Bali', sameAs: [SITUS.ig, SITUS.yt] })}</script>
+</head>
+<body class="${kelas}">
+<a class="lewati" href="#isi">${t('lewati')}</a>
+<header class="atas">
+<a class="logo" href="${awal}/" aria-label="Mellogang Visuals"><svg viewBox="0 0 894 234" aria-hidden="true"><g fill="currentColor">${LOCKUP}</g></svg></a>
+<nav class="menu" id="menu" aria-label="${t('nav.menu')}"><a href="${awal}/portfolio/">${t('nav.karya')}</a><a href="${awal}/#layanan">${t('nav.layanan')}</a><a href="${awal}/#cara">${t('nav.cara')}</a><a href="${awal}/#booking">${t('nav.booking')}</a></nav>
+<a class="bahasa" href="${noindex ? (i ? '/' : '/en/') : lain}" hreflang="${i ? 'id' : 'en'}" lang="${i ? 'id' : 'en'}">${i ? 'Indonesia' : 'English'}</a>
+<button class="buka-menu" type="button" aria-expanded="false" aria-controls="menu">${t('nav.menu')}</button>
+</header>
+<main id="isi">
+${isi}
+</main>
+<footer class="kaki">
+<svg class="kaki-logo" viewBox="0 0 894 234" role="img" aria-label="Mellogang Visuals"><g fill="currentColor">${LOCKUP}</g></svg>
+<ul><li><a href="${SITUS.ig}" rel="noopener" target="_blank">Instagram</a></li><li><a href="${SITUS.yt}" rel="noopener" target="_blank">YouTube</a></li><li><a href="${wa(t('wa.sapa'))}" rel="noopener" target="_blank">${SITUS.waTampil}</a></li><li><a href="mailto:${SITUS.email}">${SITUS.email}</a></li></ul>
+<p>${t('kaki')}</p>
+</footer>
+<a class="wa" href="${wa(t('wa.sapa'))}" target="_blank" rel="noopener" aria-label="${t('wa.tombol')}">${ikonWa}<span>${t('wa.tombol')}</span></a>
+<script src="${v('script.js')}" defer></script>
+</body>
+</html>
+`;
+  };
+
+  const HERO = [['ngebejiang', 1], ['putra-rasma', 4], ['giri-nata', 1], ['yamaha', 7], ['ryan-muspita', 4], ['miss-universe', 4]];
+  const beranda = `<section class="hero">
+<div class="kamera">
+<svg class="badan" viewBox="8 8 196.5 213.500" aria-hidden="true"><path class="rana" d="M28.500 8H75V21.500H28.500Z"/><path d="M8 26H204.500V108H184V46.500H29.500V200.500H115L127 221.500H8ZM115 126H139L161 161 183 126H204.500V221.500H184V168L161 200.500Z"/></svg>
+<h1>${t('hero.judul')}</h1>
+</div>
+<div class="lensa">${HERO.map(([d, n], x) => `<img src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
+<p class="sedang"><a href="${url(dari(HERO[0][0]))}">${esc(judul(dari(HERO[0][0])))}</a><button type="button" class="jeda" aria-pressed="false" aria-label="${t('hero.jeda')}" data-lanjut="${t('hero.lanjut')}" data-jeda="${t('hero.jeda')}"><i></i></button></p>
+<div class="hero-kaki"><p>${t('hero.teks')}</p><p class="hero-aksi"><a class="tombol" href="#booking">${t('nav.booking')}</a><a class="taut" href="#karya">${t('hero.karya')}</a></p></div>
+</section>
+
+<section class="karya" id="karya">
+<div class="kepala"><h2>${t('karya.judul')}</h2><p class="petunjuk-kursor">${t('karya.teks')}</p><p class="petunjuk-hp">${t('karya.teksHp')}</p></div>
+<div class="mosaik">
+${baris(BARIS_BERANDA)}
+</div>
+<p class="semua"><a class="tombol mint" href="${awal}/portfolio/">${t('karya.semua')}</a></p>
+</section>
+
+<section class="layanan" id="layanan">
+<h2>${t('layanan.judul')}</h2>
+<ul>
+${LAYANAN.map(([nm, kt, d]) => `<li><a href="${url(dari(d))}"><h3>${nm[i]}</h3><p>${kt[i]} <span class="tonton">${t('layanan.tonton')} ${esc(judul(dari(d)))}</span></p><img src="/assets/film/${d}/1-sm.webp" alt="" loading="lazy" decoding="async"></a></li>`).join('\n')}
+</ul>
+<p class="lain">${t('layanan.lain')}</p>
+</section>
+
+<section class="cara" id="cara">
+<div class="cara-atas"><h2>${t('cara.judul')}</h2><div><p>${t('cara.awal')}</p><p>${t('cara.tim')}</p></div></div>
+<ol class="garis">${[['a', 0], ['b', 14.3], ['c', 57.1], ['d', 100]].map(([k, x]) => `<li${k === "a" ? "" : ` class="t-${k}"`} style="--x:${x}"><strong>${t('cara.' + k)}</strong><span>${t('cara.' + k + 'T')}</span></li>`).join('')}</ol>
+</section>
+
+<section class="booking" id="booking">
+<div class="book-kiri"><h2>${t('book.judul')}</h2><p>${t('book.teks')}</p>
+<div class="pratinjau"><p class="pra-label" id="pra">${t('book.pesan')}</p><output class="gelembung" aria-labelledby="pra" form="form-booking"></output></div></div>
+<form id="form-booking" action="https://wa.me/${SITUS.wa}" method="get" target="_blank" data-wa="${SITUS.wa}">
+<input type="hidden" name="text" value="${esc(t('wa.sapa'))}">
+<fieldset class="jenis"><legend>${t('book.jenis')}</legend><div>${PILIHAN.map((p, x) => `<label><input type="radio" name="jenis" value="${p[i]}"${x === 1 ? ' checked' : ''}><span>${p[i]}</span></label>`).join('')}</div></fieldset>
+<fieldset class="tanggal"><legend>${t('book.tanggal')}</legend><div class="kalender" data-sebelum="${t('book.sebelum')}" data-sesudah="${t('book.sesudah')}"></div><label class="belum"><input type="checkbox" name="belum"><span>${t('book.belum')}</span></label></fieldset>
+<label class="isian"><span>${t('book.lokasi')}</span><input name="lokasi" autocomplete="off" maxlength="120" placeholder="${t('book.lokasiP')}"></label>
+<label class="isian"><span>${t('book.nama')}</span><input name="nama" autocomplete="name" maxlength="80"></label>
+<label class="isian lebar"><span>${t('book.catatan')}</span><textarea name="catatan" rows="3" maxlength="600"></textarea></label>
+<button class="tombol besar" type="submit">${ikonWa}${t('book.kirim')}</button>
+</form>
+</section>`;
+
+  const hal = [['/', layout({ jalur: '/', judul: t('meta.judul'), ket: t('meta.ket'), isi: beranda, kelas: 'beranda' })]];
+
+  hal.push(['/portfolio/', layout({ jalur: '/portfolio/', judul: `${t('porto.judul')}, Mellogang Visuals`, ket: t('porto.ket'), kelas: 'gelap', isi: `<section class="karya porto">
+<h1>${t('porto.judul')}</h1>
+<p class="lompat">${Object.keys(BARIS_KARYA).map((k) => `<a href="#${k}">${JENIS[k][i]}</a>`).join('')}</p>
+${Object.entries(BARIS_KARYA).map(([k, b]) => `<div class="kelompok" id="${k}"><h2>${JENIS[k][i]}</h2><div class="mosaik">${baris(b)}</div></div>`).join('\n')}
+<div class="kelompok arsip"><h2>${t('porto.arsip')}</h2><ul>${ARSIP.map((a) => `<li><a href="https://www.youtube.com/watch?v=${a[1]}" target="_blank" rel="noopener">${esc(i ? a[3] : a[2])}</a><span>${a[4]}</span></li>`).join('')}</ul></div>
+</section>` })]);
+
+  FILM.forEach((f, x) => {
+    const nx = FILM[(x + 1) % FILM.length], [w, h] = f.r, r = w / h;
+    const sumber = f.yt ? `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0` : `https://www.instagram.com/reel/${f.ig}/embed/`;
+    const igUrl = `https://www.instagram.com/reel/${f.ig}/`;
+    const main = f.luar
+      ? `<a class="putar" href="${igUrl}" target="_blank" rel="noopener"><i></i>${t('film.ig')}</a>`
+      : `<a class="putar" href="${f.yt ? 'https://www.youtube.com/watch?v=' + f.yt : igUrl}" target="_blank" rel="noopener" data-embed="${esc(sumber)}" data-jenis="${f.yt ? 'yt' : 'ig'}"><i></i>${t('film.putar')}</a>`;
+    hal.push([`/portfolio/${f.slug}/`, layout({ jalur: `/portfolio/${f.slug}/`, judul: `${judul(f)}, Mellogang Visuals`, ket: ket(f), gambar: `/assets/film/${f.dir}/og.jpg`, kelas: 'gelap', isi: `<article class="film${r < 1.2 ? ' berdiri' : ''}">
+<h1>${esc(judul(f))}</h1>
+<div class="layar${r < 1 ? ' tegak' : ''}" style="--r:${r.toFixed(4)};view-transition-name:film-${f.dir}"><img src="/assets/film/${f.dir}/1.webp" alt="${esc(alt(f))}" width="${w}" height="${h}" fetchpriority="high">${main}</div>
+<div class="film-ket"><p>${esc(ket(f))}</p><p class="film-info">${JENIS[f.jenis][i]}, ${f.th}${f.ig && !f.luar ? `<br><a href="${igUrl}" target="_blank" rel="noopener">${t('film.igLihat')}</a>` : ''}</p></div>
+${f.n > 1 ? `<h2>${t('film.adegan')}</h2><div class="adegan${r < 1 ? ' tegak' : ''}">${Array.from({ length: f.n - 1 }, (_, n) => `<img src="/assets/film/${f.dir}/${n + 2}.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
+<div class="film-kaki"><a class="ajak" href="${awal}/#booking"><span>${t('film.ajak')}</span><b class="tombol mint">${t('nav.booking')}</b></a><a class="lanjut" href="${url(nx)}"><span>${t('film.lanjut')}</span><b>${esc(judul(nx))}</b><img src="/assets/film/${nx.dir}/1-sm.webp" alt="" loading="lazy"></a></div>
+</article>` })]);
   });
+  const h404 = layout({ jalur: '/', judul: `${t('404.judul')}, Mellogang Visuals`, ket: t('404.teks'), noindex: true, kelas: 'beranda', isi: `<section class="hilang"><svg viewBox="0 0 304 230" aria-hidden="true"><path fill="currentColor" d="${MARK}"/></svg><div><h1>${t('404.judul')}</h1><p>${t('404.teks')}</p><a class="tombol" href="${awal}/portfolio/">${t('nav.karya')}</a></div></section>` });
+  return { hal: hal.map(([p, h]) => [awal + p, h]), h404 };
 }
 
-// robots.txt
-written.push({
-  file: join(OUT, 'robots.txt'),
-  html: `User-agent: *\nAllow: /\n\nSitemap: ${CONFIG.origin}/sitemap.xml\n`,
-  url: '/robots.txt',
-  raw: true,
-});
+const id = situs('id'), en = situs('en');
+for (const d of ['about', 'book', 'en', 'portfolio']) rmSync(join(OUT, d), { recursive: true, force: true });
+for (const [p, h] of [...id.hal, ...en.hal]) { const d = join(OUT, p); mkdirSync(d, { recursive: true }); writeFileSync(join(d, 'index.html'), h); }
+writeFileSync(join(OUT, '404.html'), id.h404);
 
-// -------------------------------------------------------- validasi output
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${id.hal.map(([p]) => ['', '/en'].map((a) => `<url><loc>${SITUS.asal}${a}${p}</loc><xhtml:link rel="alternate" hreflang="id" href="${SITUS.asal}${p}"/><xhtml:link rel="alternate" hreflang="en" href="${SITUS.asal}/en${p}"/></url>`).join('\n')).join('\n')}
+</urlset>
+`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITUS.asal}/sitemap.xml\n`);
 
-for (const w of written) {
-  if (w.raw) continue;
-  const leftover = w.html.match(/\{\{\{?\s*[\w.:-]+\s*\}?\}\}/g);
-  if (leftover) errors.push(`${w.url}: placeholder tidak tergantikan: ${[...new Set(leftover)].join(', ')}`);
-  if (/\bundefined\b/.test(w.html)) warnings.push(`${w.url}: mengandung kata "undefined"`);
-}
-
-{
-  const known = new Set(written.map((w) => w.url));
-  for (const w of written) {
-    if (w.raw) continue;
-    for (const m of w.html.matchAll(/href="(\/[^"#?]*)"/g)) {
-      const href = m[1];
-      // Path berekstensi diperiksa terhadap disk; sisanya harus halaman yang dihasilkan.
-      if (/\.[a-z0-9]+$/i.test(href)) {
-        if (!existsSync(join(OUT, href)) && !written.some((x) => x.url === href))
-          errors.push(`${w.url}: file statis hilang -> ${href}`);
-        continue;
-      }
-      if (!known.has(href)) errors.push(`${w.url}: link internal mati -> ${href}`);
-    }
-    for (const m of w.html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
-      if (!existsSync(join(OUT, m[1]))) errors.push(`${w.url}: aset hilang -> ${m[1]}`);
-    }
-  }
-}
-
-if (errors.length) {
-  const uniq = [...new Set(errors)];
-  console.error(`\nBUILD GAGAL — ${uniq.length} error unik:\n`);
-  for (const e of uniq.slice(0, 40)) console.error(`  - ${e}`);
-  if (uniq.length > 40) console.error(`  … dan ${uniq.length - 40} lagi`);
-  process.exit(1);
-}
-
-if (CHECK_ONLY) {
-  console.log(`OK (--check): ${written.length} file akan ditulis, 0 error.`);
-  for (const w of warnings) console.warn(`  ! ${w}`);
-  process.exit(0);
-}
-
-// ------------------------------------------------------------------ tulis
-
-// Bersihkan hanya halaman yang kita hasilkan; assets/, styles.css, tokens.css,
-// dan script.js dikelola manual dan tidak disentuh.
-for (const dir of ['en', 'about', 'book', 'portfolio']) {
-  const target = join(OUT, dir);
-  if (existsSync(target)) rmSync(target, { recursive: true, force: true });
-}
-
-const BANNER =
-  '<!-- DIHASILKAN OLEH site/build.mjs — jangan sunting file ini. Sunting site/data/ atau site/templates/, lalu jalankan: node site/build.mjs -->\n';
-
-for (const w of written) {
-  mkdirSync(dirname(w.file), { recursive: true });
-  writeFileSync(w.file, w.raw ? w.html : BANNER + w.html, 'utf8');
-}
-
-console.log(`OK: ${written.length} file ditulis ke ${relative(ROOT, OUT)}/`);
-for (const w of warnings) console.warn(`  ! ${w}`);
+const alih = [];
+const tambah = (s, d) => { for (const a of ['', '/en']) alih.push({ source: `${a}${s}/:x*`, destination: a + d, permanent: true }); };
+tambah('/packages', '/#layanan'); tambah('/workflow', '/#cara'); tambah('/about', '/#cara'); tambah('/contact', '/#booking'); tambah('/book', '/#booking');
+for (const f of FILM) for (const s of f.lama ?? []) tambah(`/portfolio/${s}`, `/portfolio/${f.slug}/`);
+for (const [s, k] of Object.entries(PINDAH)) tambah(`/portfolio/${s}`, `/portfolio/${k}/`);
+for (const a of ARSIP) tambah(`/portfolio/${a[0]}`, '/portfolio/');
+writeFileSync(join(OUT, 'vercel.json'), JSON.stringify({
+  cleanUrls: true, trailingSlash: true, redirects: alih,
+  headers: [
+    { source: '/(.*)', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }, { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }] },
+    { source: '/assets/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/assets/(film|brand)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+  ],
+}, null, 2) + '\n');
+console.log(`${id.hal.length + en.hal.length} halaman, ${alih.length} pengalihan`);

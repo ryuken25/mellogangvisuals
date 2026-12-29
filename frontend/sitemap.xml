@@ -1,339 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://mellogang.wyna.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/about/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/about/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/book/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/book/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/book/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/book/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/indra-suci-2024/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/wedding-ceremony/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wedding-ceremony/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wedding-ceremony/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/wedding-ceremony/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/cultural-event/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/cultural-event/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/cultural-event/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/cultural-event/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/eka-nanda-2024/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/blooms-garden-2023-teaser/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-teaser/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-teaser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-teaser/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/politeknik-negeri-bali-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/politeknik-negeri-bali-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/politeknik-negeri-bali-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/politeknik-negeri-bali-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-eticketing-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/blooms-camp-bukit-pohen-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-camp-bukit-pohen-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-camp-bukit-pohen-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-camp-bukit-pohen-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/smk-restumuning-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-restumuning-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/blooms-garden-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/desa-adat-puseh-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/desa-adat-puseh-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/desa-adat-puseh-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/desa-adat-puseh-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/smk-restumuning-kelulusan-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-kelulusan-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-restumuning-kelulusan-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-kelulusan-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/smk-bali-medika-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-bali-medika-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-bali-medika-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-bali-medika-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/smkn-2-denpasar-deizzaco-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/siapa-kita-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/siapa-kita-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/siapa-kita-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/siapa-kita-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/bts-man-on-fire-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bts-man-on-fire-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bts-man-on-fire-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/bts-man-on-fire-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/portfolio/noname-ipa-2-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/noname-ipa-2-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/noname-ipa-2-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/noname-ipa-2-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/about/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/about/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/book/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/book/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/book/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/book/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/wedding-ceremony/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wedding-ceremony/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wedding-ceremony/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/wedding-ceremony/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/cultural-event/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/cultural-event/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/cultural-event/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/cultural-event/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-teaser/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-teaser/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-teaser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-teaser/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/politeknik-negeri-bali-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/politeknik-negeri-bali-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/politeknik-negeri-bali-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/politeknik-negeri-bali-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-eticketing-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-eticketing-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/blooms-camp-bukit-pohen-2021/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-camp-bukit-pohen-2021/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-camp-bukit-pohen-2021/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-camp-bukit-pohen-2021/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/smk-restumuning-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-restumuning-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/blooms-garden-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/blooms-garden-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-new-normal-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/ulun-danu-beratan-new-normal-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/desa-adat-puseh-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/desa-adat-puseh-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/desa-adat-puseh-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/desa-adat-puseh-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/smk-restumuning-kelulusan-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-kelulusan-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-restumuning-kelulusan-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-restumuning-kelulusan-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/smk-bali-medika-2020/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smk-bali-medika-2020/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smk-bali-medika-2020/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smk-bali-medika-2020/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/smkn-2-denpasar-deizzaco-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/smkn-2-denpasar-deizzaco-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/siapa-kita-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/siapa-kita-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/siapa-kita-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/siapa-kita-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/bts-man-on-fire-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bts-man-on-fire-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bts-man-on-fire-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/bts-man-on-fire-2019/"/>
-  </url>
-  <url>
-    <loc>https://mellogang.wyna.dev/en/portfolio/noname-ipa-2-2019/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/noname-ipa-2-2019/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/noname-ipa-2-2019/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mellogang.wyna.dev/portfolio/noname-ipa-2-2019/"/>
-  </url>
+<url><loc>https://mellogang.wyna.dev/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/ngebejiang-ulun-danu-beratan/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ngebejiang-ulun-danu-beratan/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ngebejiang-ulun-danu-beratan/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/ngebejiang-ulun-danu-beratan/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ngebejiang-ulun-danu-beratan/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ngebejiang-ulun-danu-beratan/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/giri-nata-mandala-2025/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/giri-nata-mandala-2025/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/giri-nata-mandala-2025/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/giri-nata-mandala-2025/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/giri-nata-mandala-2025/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/giri-nata-mandala-2025/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/jimmy-diah-2026/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/jimmy-diah-2026/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/jimmy-diah-2026/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/jimmy-diah-2026/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/jimmy-diah-2026/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/jimmy-diah-2026/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/putra-rasma-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/putra-rasma-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/putra-rasma-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/putra-rasma-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/putra-rasma-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/putra-rasma-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/pande-kusuma-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pande-kusuma-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pande-kusuma-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/pande-kusuma-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pande-kusuma-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pande-kusuma-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/ryan-muspita-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ryan-muspita-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ryan-muspita-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/ryan-muspita-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/ryan-muspita-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/ryan-muspita-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/mika-indra-2026/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/mika-indra-2026/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/mika-indra-2026/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/mika-indra-2026/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/mika-indra-2026/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/mika-indra-2026/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/indra-suci-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/indra-suci-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/indra-suci-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/eka-nanda-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/eka-nanda-2024/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/eka-nanda-2024/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/wika-dewi-labuan-bajo-2019/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/wika-dewi-labuan-bajo-2019/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/blooms-garden-2023-promo/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/blooms-garden-2023-promo/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/puncak-bukit-lestari-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/puncak-bukit-lestari-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/pohen-hill-camp-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/pohen-hill-camp-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/bank-mandiri-taspen-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/bank-mandiri-taspen-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/miss-universe-indonesia-bali-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/miss-universe-indonesia-bali-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/miss-universe-indonesia-bali-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/miss-universe-indonesia-bali-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/miss-universe-indonesia-bali-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/miss-universe-indonesia-bali-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/coinfest-asia-2022/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/coinfest-asia-2022/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/yamaha-yt115-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/yamaha-yt115-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/yamaha-yt115-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/yamaha-yt115-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/yamaha-yt115-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/yamaha-yt115-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/portfolio/the-last-of-bedugul-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/the-last-of-bedugul-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/the-last-of-bedugul-2023/"/></url>
+<url><loc>https://mellogang.wyna.dev/en/portfolio/the-last-of-bedugul-2023/</loc><xhtml:link rel="alternate" hreflang="id" href="https://mellogang.wyna.dev/portfolio/the-last-of-bedugul-2023/"/><xhtml:link rel="alternate" hreflang="en" href="https://mellogang.wyna.dev/en/portfolio/the-last-of-bedugul-2023/"/></url>
 </urlset>

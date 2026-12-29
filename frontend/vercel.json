@@ -3,98 +3,293 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/packages/(.*)",
-      "destination": "/book/",
+      "source": "/packages/:x*",
+      "destination": "/#layanan",
       "permanent": true
     },
     {
-      "source": "/workflow/(.*)",
-      "destination": "/book/",
+      "source": "/en/packages/:x*",
+      "destination": "/en/#layanan",
       "permanent": true
     },
     {
-      "source": "/contact/(.*)",
-      "destination": "/about/",
+      "source": "/workflow/:x*",
+      "destination": "/#cara",
       "permanent": true
     },
     {
-      "source": "/portfolio/indra-suci/(.*)",
+      "source": "/en/workflow/:x*",
+      "destination": "/en/#cara",
+      "permanent": true
+    },
+    {
+      "source": "/about/:x*",
+      "destination": "/#cara",
+      "permanent": true
+    },
+    {
+      "source": "/en/about/:x*",
+      "destination": "/en/#cara",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:x*",
+      "destination": "/#booking",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact/:x*",
+      "destination": "/en/#booking",
+      "permanent": true
+    },
+    {
+      "source": "/book/:x*",
+      "destination": "/#booking",
+      "permanent": true
+    },
+    {
+      "source": "/en/book/:x*",
+      "destination": "/en/#booking",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/wedding-ceremony/:x*",
+      "destination": "/portfolio/jimmy-diah-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/wedding-ceremony/:x*",
+      "destination": "/en/portfolio/jimmy-diah-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/indra-suci/:x*",
       "destination": "/portfolio/indra-suci-2024/",
       "permanent": true
     },
     {
-      "source": "/en/portfolio/indra-suci/(.*)",
+      "source": "/en/portfolio/indra-suci/:x*",
       "destination": "/en/portfolio/indra-suci-2024/",
       "permanent": true
     },
     {
-      "source": "/portfolio/bukit-lestari/(.*)",
-      "destination": "/portfolio/puncak-bukit-lestari-2023/",
-      "permanent": true
-    },
-    {
-      "source": "/en/portfolio/bukit-lestari/(.*)",
-      "destination": "/en/portfolio/puncak-bukit-lestari-2023/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio/mandiri-taspen/(.*)",
-      "destination": "/portfolio/bank-mandiri-taspen-2023/",
-      "permanent": true
-    },
-    {
-      "source": "/en/portfolio/mandiri-taspen/(.*)",
-      "destination": "/en/portfolio/bank-mandiri-taspen-2023/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio/eka-nanda/(.*)",
+      "source": "/portfolio/eka-nanda/:x*",
       "destination": "/portfolio/eka-nanda-2024/",
       "permanent": true
     },
     {
-      "source": "/en/portfolio/eka-nanda/(.*)",
+      "source": "/en/portfolio/eka-nanda/:x*",
       "destination": "/en/portfolio/eka-nanda-2024/",
       "permanent": true
     },
     {
-      "source": "/portfolio/blooms-short/(.*)",
-      "destination": "/portfolio/blooms-garden-2023-teaser/",
-      "permanent": true
-    },
-    {
-      "source": "/en/portfolio/blooms-short/(.*)",
-      "destination": "/en/portfolio/blooms-garden-2023-teaser/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio/blooms-promo/(.*)",
+      "source": "/portfolio/blooms-promo/:x*",
       "destination": "/portfolio/blooms-garden-2023-promo/",
       "permanent": true
     },
     {
-      "source": "/en/portfolio/blooms-promo/(.*)",
+      "source": "/en/portfolio/blooms-promo/:x*",
       "destination": "/en/portfolio/blooms-garden-2023-promo/",
       "permanent": true
     },
     {
-      "source": "/portfolio/pohen-camp/(.*)",
+      "source": "/portfolio/blooms-short/:x*",
+      "destination": "/portfolio/blooms-garden-2023-promo/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/blooms-short/:x*",
+      "destination": "/en/portfolio/blooms-garden-2023-promo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/blooms-garden-2023-teaser/:x*",
+      "destination": "/portfolio/blooms-garden-2023-promo/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/blooms-garden-2023-teaser/:x*",
+      "destination": "/en/portfolio/blooms-garden-2023-promo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/bukit-lestari/:x*",
+      "destination": "/portfolio/puncak-bukit-lestari-2023/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/bukit-lestari/:x*",
+      "destination": "/en/portfolio/puncak-bukit-lestari-2023/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/pohen-camp/:x*",
       "destination": "/portfolio/pohen-hill-camp-2023/",
       "permanent": true
     },
     {
-      "source": "/en/portfolio/pohen-camp/(.*)",
+      "source": "/en/portfolio/pohen-camp/:x*",
       "destination": "/en/portfolio/pohen-hill-camp-2023/",
       "permanent": true
     },
     {
-      "source": "/portfolio/coinvest-asia/(.*)",
+      "source": "/portfolio/mandiri-taspen/:x*",
+      "destination": "/portfolio/bank-mandiri-taspen-2023/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/mandiri-taspen/:x*",
+      "destination": "/en/portfolio/bank-mandiri-taspen-2023/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coinvest-asia/:x*",
       "destination": "/portfolio/coinfest-asia-2022/",
       "permanent": true
     },
     {
-      "source": "/en/portfolio/coinvest-asia/(.*)",
+      "source": "/en/portfolio/coinvest-asia/:x*",
       "destination": "/en/portfolio/coinfest-asia-2022/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/cultural-event/:x*",
+      "destination": "/portfolio/ngebejiang-ulun-danu-beratan/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/cultural-event/:x*",
+      "destination": "/en/portfolio/ngebejiang-ulun-danu-beratan/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/politeknik-negeri-bali-2021/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/politeknik-negeri-bali-2021/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ulun-danu-beratan-eticketing-2021/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/ulun-danu-beratan-eticketing-2021/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/blooms-camp-bukit-pohen-2021/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/blooms-camp-bukit-pohen-2021/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/blooms-garden-new-normal-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/blooms-garden-new-normal-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ulun-danu-beratan-new-normal-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/ulun-danu-beratan-new-normal-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/desa-adat-puseh-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/desa-adat-puseh-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/smk-restumuning-kelulusan-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/smk-restumuning-kelulusan-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/smk-restumuning-new-normal-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/smk-restumuning-new-normal-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/smk-bali-medika-2020/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/smk-bali-medika-2020/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/smkn-2-denpasar-deizzaco-2019/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/smkn-2-denpasar-deizzaco-2019/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/noname-ipa-2-2019/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/noname-ipa-2-2019/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/siapa-kita-2019/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/siapa-kita-2019/:x*",
+      "destination": "/en/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/bts-man-on-fire-2019/:x*",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio/bts-man-on-fire-2019/:x*",
+      "destination": "/en/portfolio/",
       "permanent": true
     }
   ],
@@ -121,11 +316,20 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(film|brand)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }
