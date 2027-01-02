@@ -99,7 +99,7 @@ ${isi}
 <p class="hero-aksi"><a class="tombol" href="#booking">${t('nav.booking')}</a><a class="taut" href="#karya">${t('hero.karya')}</a></p>
 </div>
 <div class="hero-film">
-<div class="lensa" data-video="/assets/film/sorotan/besar.mp4" data-video-hp="/assets/film/sorotan/hp.mp4">${HERO.map(([d, n, y], x) => `<img style="object-position:50% ${y}%" src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
+<div class="lensa" data-video="${v('assets/film/sorotan/besar.mp4')}" data-video-hp="${v('assets/film/sorotan/hp.mp4')}">${HERO.map(([d, n, y], x) => `<img style="object-position:50% ${y}%" src="/assets/film/${d}/${n}.webp" alt="" ${x ? 'data-tunda loading="lazy"' : 'class="tampil" fetchpriority="high"'} decoding="async" data-judul="${esc(judul(dari(d)))}" data-url="${url(dari(d))}">`).join('')}</div>
 <p class="sedang"><a href="${url(dari(HERO[0][0]))}">${esc(judul(dari(HERO[0][0])))}</a><button type="button" class="jeda" aria-pressed="false" aria-label="${t('hero.jeda')}" data-lanjut="${t('hero.lanjut')}" data-jeda="${t('hero.jeda')}"><i></i></button></p>
 </div>
 </section>
