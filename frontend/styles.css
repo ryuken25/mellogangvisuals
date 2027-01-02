@@ -1,5 +1,5 @@
 /* Mellogang Visuals. Warna dari logo Instagram: mint di atas arang.
-   Bentuk dari kamera di logo: garis tebal, sudut siku, lensa trapesium. */
+   Bentuk dari kamera di logo: garis tebal, sudut siku. */
 @font-face{font-family:"Anek Latin";src:url(/assets/fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 @property --k{syntax:'<number>';inherits:true;initial-value:0}
 :root{--mint2:#00dba4;--halus:cubic-bezier(.22,.8,.2,1);--mantap:cubic-bezier(.7,0,.15,1);--mint:#00f5b8;--arang:#29292f;--arang2:#37373f;--kertas:#e4f3ed;--abu:#b9c4c1;--tepi:clamp(20px,4.2vw,64px);--jarak:clamp(72px,10vw,150px);--g:clamp(8px,.9vw,14px)}
@@ -33,6 +33,7 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0}
 .gelap .logo{color:var(--mint)}
 .l-lensa{transform-box:fill-box;transform-origin:0 50%}
 @media(hover:hover){.logo:hover .l-rana{animation:jepret .3s var(--halus)}.logo:hover .l-lensa{animation:fokus .5s var(--halus)}}
+@keyframes jepret{35%{transform:translateY(7px)}}
 @keyframes fokus{30%{transform:scaleX(.72)}}
 .menu{display:flex;gap:clamp(16px,2.4vw,36px)}
 .menu a,.bahasa{text-decoration:none;font-weight:600;padding:.4em 0;transition:opacity .2s}
@@ -43,32 +44,16 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0}
 .cuplikan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;opacity:0;pointer-events:none}.cuplikan.siap{opacity:1}
 .tik{z-index:1}
 
-/* ---- hero: logonya jadi kamera sungguhan ---- */
-.hero{display:grid;grid-template-columns:min(36vw,55svh,510px) 1fr;column-gap:min(3.4vw,5svh,46px);padding:clamp(4px,1vw,14px) 0 clamp(40px,5vw,72px) var(--tepi)}
-.kamera{position:relative;container-type:inline-size;align-self:center}
-.badan{width:100%;fill:var(--arang);overflow:visible}
-.kamera h1{position:absolute;left:15.4%;top:23%;width:74%;font-size:11.6cqw;line-height:.94}
-.kamera,.lensa{grid-row:1}
-.lensa{overflow:clip;grid-column:2;position:relative;align-self:stretch;background:var(--arang);--b:0;--y:0;
- clip-path:polygon(0 calc(38% - 38%*var(--b)),100% calc(0% + var(--y)*7%),100% calc(100% + var(--y)*7%),0 calc(70% + 30%*var(--b)));animation:buka .95s .78s var(--mantap) backwards}
-.lensa img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;visibility:hidden}
-.lensa img.tampil{visibility:visible;animation:dorong 5s linear both}
-.lensa img:nth-child(3n+2).tampil{animation-name:geser-kiri}.lensa img:nth-child(3n).tampil{animation-name:mundur}
-.lensa.diam img{animation-play-state:paused!important}
-@keyframes dorong{to{transform:scale(1.09)}}
-@keyframes geser-kiri{from{transform:scale(1.1) translateX(2.6%)}to{transform:scale(1.1) translateX(-2.6%)}}
-@keyframes mundur{from{transform:scale(1.1)}to{transform:none}}
-@keyframes buka{from{clip-path:polygon(0 54%,100% 54%,100% 54%,0 54%)}35%{clip-path:polygon(0 38%,16% 32%,16% 76%,0 70%)}}
-.goresan{fill:none;stroke:#fff;stroke-width:27;stroke-dasharray:1 1.2;animation:gores .75s .05s var(--mantap) backwards}
-.goresan.m{stroke-width:34;animation:gores .55s .42s var(--mantap) backwards}
-@keyframes gores{from{stroke-dashoffset:1.1}}
-.rana{animation:pasang .95s var(--halus) backwards}
-@keyframes pasang{0%,62%{transform:translateY(-34px);opacity:0}63%{opacity:1}80%{transform:translateY(6px)}100%{transform:none}}
-.jepret .rana{animation:jepret .26s var(--halus)}
-@keyframes jepret{35%{transform:translateY(7px)}}
-.hero-kaki{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,33rem) auto;justify-content:start;gap:20px clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,2.6vw,40px) var(--tepi) 0 0}
-.hero-aksi{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.sedang{grid-area:1/2;align-self:end;justify-self:start;max-width:38%;display:flex;flex-direction:row-reverse;gap:14px;align-items:center;font-size:1rem;line-height:1.25}
+/* ---- hero: judul di kiri, film utuh di kanan ---- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) min(56vw,104svh,1120px);column-gap:clamp(32px,4.6vw,88px);align-items:center;padding:clamp(12px,2vw,32px) var(--tepi) clamp(48px,5.4vw,84px)}
+.hero h1{font-size:clamp(2.5rem,3.9vw,4.1rem);line-height:.98}
+.hero-teks>p{max-width:29rem;margin-top:clamp(18px,1.8vw,26px)}
+.lensa{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--arang);animation:buka .8s .1s var(--mantap) backwards}
+.lensa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.lensa img.tampil{visibility:visible}
+@keyframes buka{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+.hero-aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sedang{margin-top:14px;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:14px;align-items:center;font-size:1rem;line-height:1.25}
 .jeda{width:44px;height:44px;flex:none;background:none;border:4px solid var(--arang);display:grid;place-items:center;cursor:pointer}
 .jeda i{width:12px;height:14px;border:solid var(--arang);border-width:0 4px}
 .jeda[aria-pressed=true] i{border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--arang);width:0;height:0}
@@ -230,7 +215,6 @@ legend,.isian span{font-weight:650;padding:0;margin-bottom:10px;display:block}
 
 /* ---- HP dan tablet ---- */
 @media(max-width:1000px){
- .hero-kaki{grid-template-columns:1fr auto}
  .booking{grid-template-columns:1fr}.book-kiri{position:static}form .pratinjau{margin:0;max-width:none;grid-column:1/-1}
  .kaki{grid-template-columns:1fr}
  .garis{height:auto;padding:0;display:grid;grid-template-rows:88px 112px 112px auto;margin-top:44px;--t:14px}
@@ -257,18 +241,12 @@ legend,.isian span{font-weight:650;padding:0;margin-bottom:10px;display:block}
 }
 @media(max-width:700px){
  body{font-size:1.0625rem}
- /* layar pertama penuh: kamera di atas, sorotannya sampai ke dasar layar, tombol di atas gambar */
- .hero{display:grid;grid-template:auto minmax(0,1fr) auto auto/100%;padding:0 0 48px;gap:0}
- .kamera{grid-area:1/1;width:min(calc(100vw - 2*var(--tepi)),37svh);margin:2px auto 0}
- .lensa{grid-area:2/1;height:calc(100svh - 168px - min(calc(100vw - 2*var(--tepi)),37svh)*1.087);min-height:230px;margin-top:14px;clip-path:polygon(calc(29% - 29%*var(--b)) 0,calc(71% + 29%*var(--b)) 0,100% calc(46% - 46%*var(--b)),100% 100%,0 100%,0 calc(46% - 46%*var(--b)));animation-name:buka-hp}
- @keyframes buka-hp{from{clip-path:polygon(29% 0,71% 0,71% 0,71% 0,29% 0,29% 0)}45%{clip-path:polygon(29% 0,71% 0,84% 20%,84% 20%,16% 20%,16% 20%)}}
- .hero-aksi{position:absolute}
- .hero-kaki{display:contents}
- .hero-kaki>p:first-child{grid-area:4/1;padding:10px var(--tepi) 0;font-size:1.25rem;line-height:1.42}
- .hero-aksi{position:relative;grid-area:2/1;align-self:end;justify-self:start;z-index:2}
- .hero-aksi .tombol{font-size:1.3rem;padding:1.15em 1.5em 1.05em var(--tepi)}.hero-aksi .taut{display:none}
- .sedang{grid-area:3/1;max-width:none;justify-content:flex-end;padding:18px 80px 0 var(--tepi);font-size:1.0625rem}
- .petunjuk-hp a{display:block}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:6px 0 48px}
+ .hero-teks{display:contents}.hero-teks>*{margin-inline:var(--tepi)}
+ .hero h1{order:-2;font-size:clamp(2.4rem,11vw,3.2rem);margin-bottom:20px}
+ .hero-film{order:-1}.lensa{aspect-ratio:5/4}
+ .sedang{margin:14px var(--tepi) 0;font-size:1.0625rem}
+ .hero-teks>p{margin-top:20px;font-size:1.1875rem}.hero-aksi .tombol{font-size:1.3rem}.hero-aksi .taut{display:none}
  .kepala{display:block}.kepala p{margin-top:12px}.karya h2{font-size:clamp(2.5rem,12vw,3.6rem)}
  .mosaik{display:flex;flex-wrap:wrap;gap:34px 10px}.baris,.gulungan{display:contents}
  .kartu{flex:0 0 100%}

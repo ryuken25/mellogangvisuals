@@ -23,24 +23,18 @@
   matchMedia('(min-width:861px)').addEventListener('change', tutup);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('buka')) { tutup(); tm.focus(); } });
 
-  // hero: gambar ganti dengan potongan keras seperti di editan, tombol rana kamera ikut turun
+  // hero: gambar ganti dengan potongan keras seperti di editan
   const lensa = $('.lensa');
   if (lensa) {
-    const im = $$('img', lensa), jd = $('.sedang a'), jeda = $('.jeda'), kamera = $('.kamera');
+    const im = $$('img', lensa), jd = $('.sedang a'), jeda = $('.jeda');
     let k = 0, henti = tenang, lihat = true;
     let vid = null;
     const catat = (n) => {
-      kamera.classList.remove('jepret'); void kamera.offsetWidth; kamera.classList.add('jepret');
       jd.textContent = im[n].dataset.judul; jd.href = im[n].dataset.url; k = n;
     };
     const mulaiVideo = () => {
       vid = cuplikan(lensa, matchMedia('(max-width:700px)').matches ? lensa.dataset.videoHp : lensa.dataset.video);
       vid.addEventListener('timeupdate', () => { const n = Math.min(im.length - 1, Math.floor(vid.currentTime / 3)); if (vid.classList.contains('siap') && n !== k) catat(n); });
-      // titik potong tiap adegan beda, diganti tepat di frame pertamanya
-      const potong = (t) => { vid.style.objectPosition = im[Math.min(im.length - 1, Math.floor(t / 3 + 0.001))].style.objectPosition; };
-      potong(0);
-      if (vid.requestVideoFrameCallback) { const tiap = (_, m) => { potong(m.mediaTime); vid.requestVideoFrameCallback(tiap); }; vid.requestVideoFrameCallback(tiap); }
-      else vid.addEventListener('timeupdate', () => potong(vid.currentTime));
       if (henti) vid.pause();
     };
     if (!tenang && !hemat) { if (document.readyState === 'complete') mulaiVideo(); else addEventListener('load', mulaiVideo); }
@@ -137,12 +131,7 @@
     const jalur = [], jepit = (x) => Math.max(0, Math.min(1, x));
     const ikut = (el, prop, target, laju = 0.14, jadi) => { if (el) jalur.push({ el, prop, target, laju, jadi, v: null, lihat: false }); };
     const kotak = (el) => el.getBoundingClientRect(), sempit = matchMedia('(max-width:1000px)');
-    let ky = 0, jalan = 0;
-    if (lensa) {
-      ikut(lensa, '--b', () => jepit((scrollY - 20) / (lensa.offsetTop + lensa.offsetHeight * 0.8)));
-      ikut(lensa, '--y', () => ky, 0.07);
-      if (matchMedia('(hover:hover)').matches) $('.hero').addEventListener('pointermove', (e) => { ky = (e.clientY / innerHeight - 0.5) * 2; mulai(); });
-    }
+    let jalan = 0;
     const lebar = $('.satu .gambar');
     // hanya kalau belum terlihat saat halaman dibuka
     if (lebar && !lebar.closest('.panggung') && kotak(lebar).top > innerHeight * 0.6) ikut(lebar, '--p', () => jepit((innerHeight - kotak(lebar.parentElement).top) / (innerHeight * 0.72)));
