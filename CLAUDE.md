@@ -67,7 +67,7 @@ node --test site/test.mjs   # menjalankan build juga
   (`assets/film/sorotan/`, 6 potongan x 3 detik, urutannya sama dengan `HERO`).
   Film tanpa `klip.mp4` memakai YouTube tanpa suara, atau poster diam.
   `luar: true` berarti Instagram menolak diputar di luar aplikasinya.
-- Animasi punya arti kamera: logo digambar, lensa membuka, playhead membuka kartu,
+- Animasi punya arti kamera: rana membuka, playhead membuka kartu,
   kamera berjalan di garis waktu, kotak fokus di kalender. Jangan tambah efek
   reveal yang sama di semua bagian. Tanpa JS atau reduced motion semua tetap terlihat.
 - Di HP (tegak, sampai 700px) teaser beranda jadi satu bingkai sticky (`.panggung`).
@@ -75,7 +75,7 @@ node --test site/test.mjs   # menjalankan build juga
 - Tautan tidak digarisbawahi, penandanya bentuk lensa dari logo.
 - Gambar tiap film ada di `assets/film/<dir>/`: `1..n.webp`, `1-sm.webp`,
   `strip.webp` (sprite vertikal untuk geser kursor), `hp.webp` (sprite untuk HP), `og.jpg` (1200x630).
-- Hero adalah logonya sendiri: badan kamera (`.kamera`) dan lensa (`.lensa`).
+- Hero: judul di kiri, montase teaser 16:9 utuh di kanan (`.lensa`), 5:4 di HP. Jangan pakai bingkai logo besar lagi, kliennya tidak suka.
   Warna hanya mint, arang, putih, dan kertas mint. Sudut siku, garis tebal.
 - Font Anek Latin (variabel, wdth + wght), self-hosted.
 - Tombol WhatsApp `.wa` wajib ada di kanan bawah semua halaman.
